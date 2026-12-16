@@ -8,7 +8,7 @@ class WeightRecord:
 
     POUNDS_PER_STONE = 14.0
 
-    POUNDS_PER_KG = 2.2
+    POUNDS_PER_KG = 2.20462262185
 
     METERS_PER_INCH = 0.0254
 
