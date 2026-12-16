@@ -60,8 +60,6 @@ class WeightRecord:
 
         is_valid = False
 
-        weight_in_pounds = None
-
         print()
         weight_str = input(f"Please enter {self.name}'s weight in pounds: ")
 
@@ -193,7 +191,8 @@ class WeightRecord:
             self.weight_history[todays_date]["pounds"] = self.pounds
             self.weight_history[todays_date]["BMI"] = bmi
 
-            with open(f"{self.name.lower()}.json", "w") as file:
+            with self.json_file.open("w") as file:
+                
                 json.dump(self.weight_history, file, indent=4)
 
         else:
