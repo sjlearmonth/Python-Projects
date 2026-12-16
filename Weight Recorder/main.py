@@ -97,6 +97,14 @@ class WeightRecord:
 
             self.pounds = round(self.weight_in_pounds % self.POUNDS_PER_STONE)
 
+            if self.pounds == self.POUNDS_PER_STONE:
+
+                self.stones += 1
+
+            else:
+
+                pass
+
         else:
 
             pass
@@ -123,7 +131,7 @@ class WeightRecord:
 
             if weight_is_not_valid:
 
-                self.fetch_and_validate_weight( )
+                self.weight_is_valid = self.fetch_and_validate_weight( )
 
                 weight_is_not_valid = not self.weight_is_valid
 
