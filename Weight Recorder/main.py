@@ -192,7 +192,7 @@ class WeightRecord:
             self.weight_history[todays_date]["BMI"] = bmi
 
             with self.json_file.open("w") as file:
-                
+
                 json.dump(self.weight_history, file, indent=4)
 
         else:
