@@ -351,10 +351,14 @@ class WeightRecorderGUI:
             len(corrina_history)
         )
 
+        VISIBLE_WEEKS = 10
+
+        start_week = max(0, number_of_weeks - VISIBLE_WEEKS)
+
         stephen_weights = []
         corrina_weights = []
 
-        for week in range(number_of_weeks):
+        for week in range(start_week, number_of_weeks):
             stephen_record = stephen_history[week][1]
             corrina_record = corrina_history[week][1]
 
@@ -378,7 +382,7 @@ class WeightRecorderGUI:
 
         if number_of_weeks > 0:
 
-            x = np.arange(number_of_weeks)
+            x = np.arange(start_week, number_of_weeks)
 
             bar_width = 0.35
 
@@ -398,13 +402,20 @@ class WeightRecorderGUI:
                 label="Corrina"
             )
 
-            self.axes.set_xticks(x)
+            self.axes.set_xticks(
+                np.arange(start_week, start_week + VISIBLE_WEEKS)
+            )
 
             self.axes.set_xticklabels(
                 [
                     f"Week {week + 1}"
-                    for week in range(number_of_weeks)
-                ]
+                    for week in range(
+                    start_week,
+                    start_week + VISIBLE_WEEKS
+                )
+                ],
+                rotation=45,
+                ha="right"
             )
 
             self.axes.legend()
@@ -436,5 +447,10 @@ class WeightRecorderGUI:
         )
 
         self.figure.tight_layout()
+
+        self.axes.set_xlim(
+            start_week - 0.5,
+            start_week + VISIBLE_WEEKS - 0.5
+        )
 
         self.canvas.draw()
