@@ -2,10 +2,9 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from datetime import date, datetime
 from matplotlib.figure import Figure
-from matplotlib.backends.backend_tkagg import (
-    FigureCanvasTkAgg
-)
+from matplotlib.backends.backend_tkagg import (FigureCanvasTkAgg)
 from weight_record import WeightRecord
+import numpy as np
 
 class WeightRecorderGUI:
 
@@ -28,10 +27,10 @@ class WeightRecorderGUI:
             value="Stephen"
         )
 
-        self.weight_input = tk.StringVar()
+        self.weight_input = tk.StringVar(value="0.0")
 
         self.result = tk.StringVar(value="")
-        
+
         self.create_widgets()
 
         self.create_graph_window()
@@ -136,6 +135,11 @@ class WeightRecorderGUI:
         self.weight_entry.pack(pady=5)
 
         self.weight_entry.bind(
+            "<Button-1>",
+            self.clear_default_weight
+        )
+
+        self.weight_entry.bind(
             "<Return>",
             lambda event: self.record_weight()
         )
@@ -156,11 +160,13 @@ class WeightRecorderGUI:
             command=self.clear_input
         ).pack(side="left", padx=5)
 
-        ttk.Button(
+        self.graph_button = ttk.Button(
             button_frame,
-            text="Show Graph",
-            command=self.show_graph_window
-        ).pack(side="left", padx=5)
+            text="Hide Graph",
+            command=self.toggle_graph_window
+        )
+
+        self.graph_button.pack(side="left", padx=5)
 
         ttk.Label(
             main_frame,
@@ -170,6 +176,28 @@ class WeightRecorderGUI:
         ).pack(pady=10)
 
         self.weight_entry.focus_set()
+
+    def toggle_graph_window(self):
+
+        if self.graph_window.state() == "withdrawn":
+
+            self.graph_window.deiconify()
+
+            self.graph_window.lift()
+
+            self.graph_button.configure(text="Hide Graph")
+
+        else:
+
+            self.graph_window.withdraw()
+
+            self.graph_button.configure(text="Show Graph")
+
+    def clear_default_weight(self, event=None):
+
+        if self.weight_input.get() == "0.0":
+
+            self.weight_input.set("")
 
     def show_graph_window(self):
 
@@ -216,8 +244,14 @@ class WeightRecorderGUI:
 
         self.graph_window.protocol(
             "WM_DELETE_WINDOW",
-            self.graph_window.withdraw
+            self.hide_graph_window
         )
+
+    def hide_graph_window(self):
+
+        self.graph_window.withdraw()
+
+        self.graph_button.configure(text="Show Graph")
 
     def record_weight(self):
 
@@ -279,15 +313,15 @@ class WeightRecorderGUI:
 
     def clear_input(self):
 
-        self.weight_input.set("")
+        self.weight_input.set("0.0")
 
-        self.result.set(
-            "Enter a weight in pounds."
-        )
+        self.result.set("")
 
         self.weight_entry.focus_set()
 
     def change_user(self, event=None):
+
+        self.user_selector.selection_clear()
 
         self.clear_input()
 
@@ -295,77 +329,112 @@ class WeightRecorderGUI:
 
     def update_graph(self):
 
-        user = self.users[
-            self.selected_user.get()
-        ]
+        stephen = self.users["Stephen"]
+        corrina = self.users["Corrina"]
 
-        dates = []
-        weights = []
-
-        sorted_history = sorted(
-            user.weight_history.items(),
+        stephen_history = sorted(
+            stephen.weight_history.items(),
             key=lambda item: datetime.strptime(
-                item[0],
-                "%d-%m-%Y"
+                item[0], "%d-%m-%Y"
             )
         )
 
-        for date_string, record in sorted_history:
+        corrina_history = sorted(
+            corrina.weight_history.items(),
+            key=lambda item: datetime.strptime(
+                item[0], "%d-%m-%Y"
+            )
+        )
 
-            record_date = datetime.strptime(
-                date_string,
-                "%d-%m-%Y"
+        number_of_weeks = min(
+            len(stephen_history),
+            len(corrina_history)
+        )
+
+        stephen_weights = []
+        corrina_weights = []
+
+        for week in range(number_of_weeks):
+            stephen_record = stephen_history[week][1]
+            corrina_record = corrina_history[week][1]
+
+            stephen_weights.append(
+                stephen_record.get(
+                    "total_pounds",
+                    stephen_record["stones"] * 14
+                    + stephen_record["pounds"]
+                )
             )
 
-            if "total_pounds" in record:
-
-                weight = record["total_pounds"]
-
-            else:
-
-                weight = (
-                    record["stones"] * 14
-                    + record["pounds"]
+            corrina_weights.append(
+                corrina_record.get(
+                    "total_pounds",
+                    corrina_record["stones"] * 14
+                    + corrina_record["pounds"]
                 )
-
-            dates.append(record_date)
-            weights.append(weight)
+            )
 
         self.axes.clear()
 
-        if dates:
+        if number_of_weeks > 0:
 
-            self.axes.plot(
-                dates,
-                weights,
-                marker="o",
-                linestyle="-",
-                linewidth=2
+            x = np.arange(number_of_weeks)
+
+            bar_width = 0.35
+
+            self.axes.bar(
+                x - bar_width / 2,
+                stephen_weights,
+                width=bar_width,
+                color="blue",
+                label="Stephen"
             )
+
+            self.axes.bar(
+                x + bar_width / 2,
+                corrina_weights,
+                width=bar_width,
+                color="green",
+                label="Corrina"
+            )
+
+            self.axes.set_xticks(x)
+
+            self.axes.set_xticklabels(
+                [
+                    f"Week {week + 1}"
+                    for week in range(number_of_weeks)
+                ]
+            )
+
+            self.axes.legend()
 
         else:
 
             self.axes.text(
                 0.5,
                 0.5,
-                "No weight records available",
+                "Waiting for both weights to be recorded",
                 transform=self.axes.transAxes,
-                horizontalalignment="center"
+                horizontalalignment="center",
+                verticalalignment="center"
             )
 
-        self.axes.set_title(
-            f"{user.name}'s Weight History"
-        )
+        self.axes.set_title("Weekly Weight History")
 
-        self.axes.set_xlabel("Date")
+        self.axes.set_xlabel("Week")
+
         self.axes.set_ylabel("Weight (lbs)")
 
+        self.axes.set_ylim(bottom=0)
+
+        self.axes.set_axisbelow(True)
+
         self.axes.grid(
-            True,
+            axis="y",
             alpha=0.3
         )
 
-        self.figure.autofmt_xdate()
         self.figure.tight_layout()
 
         self.canvas.draw()
