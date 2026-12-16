@@ -1,8 +1,5 @@
-
 import tkinter as tk
-
 from weight_recorder_gui import WeightRecorderGUI
-
 
 def main():
 
