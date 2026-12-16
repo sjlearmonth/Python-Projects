@@ -1,16 +1,11 @@
-
 import tkinter as tk
-
 from tkinter import ttk, messagebox
 from datetime import date, datetime
-
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import (
     FigureCanvasTkAgg
 )
-
 from weight_record import WeightRecord
-
 
 class WeightRecorderGUI:
 
@@ -35,15 +30,21 @@ class WeightRecorderGUI:
 
         self.weight_input = tk.StringVar()
 
-        self.result = tk.StringVar(
-            value="Enter a weight in pounds."
-        )
-
+        self.result = tk.StringVar(value="")
+        
         self.create_widgets()
 
         self.create_graph_window()
 
         self.update_graph()
+
+        self.root.bind_all("<KeyPress-q>", self.quit_application)
+
+        self.root.bind_all("<KeyPress-Q>", self.quit_application)
+
+    def quit_application(self, event=None):
+
+        self.root.destroy()
 
     def create_widgets(self):
 
@@ -59,13 +60,29 @@ class WeightRecorderGUI:
 
         ttk.Label(
             main_frame,
-            text="Weight Loss Record",
+            text="Weight Loss Recorder",
             font=("Helvetica", 24, "bold")
         ).pack(pady=15)
 
+        today = date.today()
+
+        day = today.day
+
+        if 11 <= day <= 13:
+
+            suffix = "th"
+
+        else:
+
+            suffix = {
+                1: "st",
+                2: "nd",
+                3: "rd"
+            }.get(day % 10, "th")
+
         ttk.Label(
             main_frame,
-            text=date.today().strftime("%d-%m-%Y")
+            text=today.strftime(f"{day}{suffix} %B %Y")
         ).pack(pady=5)
 
         ttk.Label(
@@ -73,12 +90,27 @@ class WeightRecorderGUI:
             text="Select person:"
         ).pack(pady=5)
 
+        style = ttk.Style()
+
+        style = ttk.Style()
+
+        style.map(
+            "Person.TCombobox",
+            fieldbackground=[("readonly", "black")],
+            foreground=[("readonly", "white")],
+            selectbackground=[("readonly", "black")],
+            selectforeground=[("readonly", "white")]
+        )
+
         self.user_selector = ttk.Combobox(
             main_frame,
             textvariable=self.selected_user,
             values=list(self.users.keys()),
             state="readonly",
-            width=25
+            width=8,
+            font=("Helvetica", 20),
+            justify="center",
+            style="Person.TCombobox"
         )
 
         self.user_selector.pack(pady=5)
@@ -98,7 +130,7 @@ class WeightRecorderGUI:
             textvariable=self.weight_input,
             font=("Helvetica", 18),
             justify="center",
-            width=20
+            width=10
         )
 
         self.weight_entry.pack(pady=5)
@@ -144,8 +176,9 @@ class WeightRecorderGUI:
         self.graph_window.deiconify()
 
         self.graph_window.lift()
-        
+
     def create_graph_window(self):
+
         self.graph_window = tk.Toplevel(self.root)
 
         self.graph_window.title("Weight History")
