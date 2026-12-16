@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 from datetime import date, timedelta
 import json
 from pathlib import Path
+import math
 
 class WeightRecord:
 
@@ -69,6 +70,10 @@ class WeightRecord:
 
             self.weight_in_pounds = float(weight_str)
 
+            if not math.isfinite(self.weight_in_pounds):
+
+                raise ValueError
+
             if self.weight_in_pounds <= 0.0:
 
                 raise InvalidWeightError
@@ -100,6 +105,8 @@ class WeightRecord:
             if self.pounds == self.POUNDS_PER_STONE:
 
                 self.stones += 1
+
+                self.pounds = 0
 
             else:
 
