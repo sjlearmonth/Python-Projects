@@ -19,8 +19,8 @@ class WeightRecorderGUI:
         self.root = root
 
         self.root.title("Weight Recorder")
-        self.root.geometry("800x700")
-        self.root.minsize(600, 600)
+        self.root.geometry("400x500+50+100")
+        self.root.minsize(400, 450)
 
         self.users = {
 
@@ -40,6 +40,8 @@ class WeightRecorderGUI:
         )
 
         self.create_widgets()
+
+        self.create_graph_window()
 
         self.update_graph()
 
@@ -122,6 +124,12 @@ class WeightRecorderGUI:
             command=self.clear_input
         ).pack(side="left", padx=5)
 
+        ttk.Button(
+            button_frame,
+            text="Show Graph",
+            command=self.show_graph_window
+        ).pack(side="left", padx=5)
+
         ttk.Label(
             main_frame,
             textvariable=self.result,
@@ -129,8 +137,35 @@ class WeightRecorderGUI:
             justify="center"
         ).pack(pady=10)
 
+        self.weight_entry.focus_set()
+
+    def show_graph_window(self):
+
+        self.graph_window.deiconify()
+
+        self.graph_window.lift()
+        
+    def create_graph_window(self):
+        self.graph_window = tk.Toplevel(self.root)
+
+        self.graph_window.title("Weight History")
+
+        self.graph_window.geometry("800x500+470+100")
+
+        self.graph_window.minsize(500, 350)
+
+        graph_frame = ttk.Frame(
+            self.graph_window,
+            padding=10
+        )
+
+        graph_frame.pack(
+            fill="both",
+            expand=True
+        )
+
         self.figure = Figure(
-            figsize=(7, 3.5),
+            figsize=(8, 5),
             dpi=100
         )
 
@@ -138,7 +173,7 @@ class WeightRecorderGUI:
 
         self.canvas = FigureCanvasTkAgg(
             self.figure,
-            master=main_frame
+            master=graph_frame
         )
 
         self.canvas.get_tk_widget().pack(
@@ -146,7 +181,10 @@ class WeightRecorderGUI:
             expand=True
         )
 
-        self.weight_entry.focus_set()
+        self.graph_window.protocol(
+            "WM_DELETE_WINDOW",
+            self.graph_window.withdraw
+        )
 
     def record_weight(self):
 
