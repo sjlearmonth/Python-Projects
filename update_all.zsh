@@ -1,0 +1,22 @@
+# Update GitHub repo for Weight Recorder
+if [[ "${PWD:t}" == "Weight Recorder" ]]; then
+
+    git ls-files -z -d | xargs -0 git rm
+    git commit -m "Delete files from git status"
+    git add data/corrina.json data/stephen.json
+    git add .
+    git commit -m "Update changes"
+    git push
+
+fi
+
+# Update GitHub rep for MMAWC Dialler
+if [[ "${PWD:t}" == "MMAWC Dialler" ]]; then
+
+    git ls-files -z -d | xargs -0 git rm
+    git commit -m "Delete files from git status"
+    git add .
+    git commit -m "Update changes"
+    git push
+
+fi
