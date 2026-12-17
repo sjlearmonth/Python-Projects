@@ -380,6 +380,8 @@ class WeightRecorderGUI:
 
         self.axes.clear()
 
+        self.axes.set_facecolor("green")
+
         if number_of_weeks > 0:
 
             x = np.arange(start_week, number_of_weeks)
@@ -398,7 +400,7 @@ class WeightRecorderGUI:
                 x + bar_width / 2,
                 corrina_weights,
                 width=bar_width,
-                color="green",
+                color="pink",
                 label="Corrina"
             )
 
