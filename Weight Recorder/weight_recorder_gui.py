@@ -5,6 +5,9 @@ from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import (FigureCanvasTkAgg)
 from weight_record import WeightRecord
 import numpy as np
+import subprocess
+import shutil
+from pathlib import Path
 
 class WeightRecorderGUI:
 
@@ -44,6 +47,93 @@ class WeightRecorderGUI:
         self.root.bind_all("<KeyPress-q>", self.quit_application)
 
         self.root.bind_all("<KeyPress-Q>", self.quit_application)
+
+        self.root.protocol(
+            "WM_DELETE_WINDOW",
+            self.quit_application
+        )
+
+    def backup_to_github(self):
+
+        project_directory = (
+                Path.home() / "Python Projects" / "Weight Recorder"
+        )
+
+        source_directory = (
+                Path.home() / "Library" / "Application Support"
+                / "Weight Recorder"
+        )
+
+        destination_directory = project_directory / "data"
+
+        destination_directory.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        filenames = ["corrina.json", "stephen.json"]
+
+        git = "/opt/homebrew/bin/git"
+
+        try:
+
+            for filename in filenames:
+                shutil.copy2(
+                    source_directory / filename,
+                    destination_directory / filename
+                )
+
+            subprocess.run(
+                [git, "add", "data/corrina.json", "data/stephen.json"],
+                cwd=project_directory,
+                check=True
+            )
+
+            result = subprocess.run(
+                [
+                    git, "diff", "--cached", "--quiet",
+                    "--", "data/corrina.json", "data/stephen.json"
+                ],
+                cwd=project_directory
+            )
+
+            if result.returncode == 1:
+
+                subprocess.run(
+                    [
+                        git,
+                        "commit",
+                        "-m",
+                        f"Update weight records: {date.today():%d-%m-%Y}",
+                        "--",
+                        "data/corrina.json",
+                        "data/stephen.json"
+                    ],
+                    cwd=project_directory,
+                    check=True
+                )
+
+            elif result.returncode != 0:
+
+                raise RuntimeError("Unable to check Git changes.")
+
+            subprocess.run(
+                [git, "push"],
+                cwd=project_directory,
+                check=True,
+                timeout=60
+            )
+
+            return True
+
+        except (OSError, subprocess.SubprocessError, RuntimeError) as error:
+
+            messagebox.showerror(
+                "GitHub Backup Failed",
+                str(error)
+            )
+
+            return False
 
     def hide_bmi_graph_window(self):
 
@@ -230,7 +320,8 @@ class WeightRecorderGUI:
 
     def quit_application(self, event=None):
 
-        self.root.destroy()
+        if self.backup_to_github():
+            self.root.destroy()
 
     def create_widgets(self):
 
