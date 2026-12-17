@@ -451,9 +451,9 @@ class WeightRecorderGUI:
 
         self.bmi_graph_window.title("BMI History")
 
-        self.bmi_graph_window.geometry("800x500+470+150")
+        self.bmi_graph_window.geometry("600x250+590+440")
 
-        self.bmi_graph_window.minsize(500, 350)
+        self.bmi_graph_window.minsize(500, 150)
 
         bmi_frame = ttk.Frame(
             self.bmi_graph_window,
@@ -493,21 +493,19 @@ class WeightRecorderGUI:
 
     def create_widgets(self):
 
-        main_frame = ttk.Frame(
-            self.root,
-            padding=20
-        )
+        main_frame = ttk.Frame(self.root, padding=20)
 
-        main_frame.pack(
-            fill="both",
-            expand=True
-        )
+        main_frame.pack(fill="both", expand=True)
+
+        # Application title
 
         ttk.Label(
             main_frame,
             text="Weight Loss Recorder",
             font=("Helvetica", 24, "bold")
         ).pack(pady=15)
+
+        # Display today's date
 
         today = date.today()
 
@@ -527,25 +525,16 @@ class WeightRecorderGUI:
 
         ttk.Label(
             main_frame,
-            text=today.strftime(f"{day}{suffix} %B %Y")
+            text=today.strftime(f"{day}{suffix} %B %Y"),
+            font=("Helvetica", 16, "bold")
         ).pack(pady=5)
+
+        # Person selection
 
         ttk.Label(
             main_frame,
             text="Select person:"
         ).pack(pady=5)
-
-        style = ttk.Style()
-
-        style = ttk.Style()
-
-        style.map(
-            "Person.TCombobox",
-            fieldbackground=[("readonly", "black")],
-            foreground=[("readonly", "white")],
-            selectbackground=[("readonly", "black")],
-            selectforeground=[("readonly", "white")]
-        )
 
         self.user_selector = ttk.Combobox(
             main_frame,
@@ -554,8 +543,7 @@ class WeightRecorderGUI:
             state="readonly",
             width=8,
             font=("Helvetica", 20),
-            justify="center",
-            style="Person.TCombobox"
+            justify="center"
         )
 
         self.user_selector.pack(pady=5)
@@ -564,6 +552,8 @@ class WeightRecorderGUI:
             "<<ComboboxSelected>>",
             self.change_user
         )
+
+        # Weight input
 
         ttk.Label(
             main_frame,
@@ -575,7 +565,7 @@ class WeightRecorderGUI:
             textvariable=self.weight_input,
             font=("Helvetica", 18),
             justify="center",
-            width=10
+            width=20
         )
 
         self.weight_entry.pack(pady=5)
@@ -590,21 +580,39 @@ class WeightRecorderGUI:
             lambda event: self.record_weight()
         )
 
+        # Button frame
+
         button_frame = ttk.Frame(main_frame)
 
         button_frame.pack(pady=10)
+
+        # First row: Record Weight and Clear
 
         ttk.Button(
             button_frame,
             text="Record Weight",
             command=self.record_weight
-        ).pack(side="left", padx=5)
+        ).grid(
+            row=0,
+            column=0,
+            padx=5,
+            pady=5,
+            sticky="ew"
+        )
 
         ttk.Button(
             button_frame,
             text="Clear",
             command=self.clear_input
-        ).pack(side="left", padx=5)
+        ).grid(
+            row=0,
+            column=1,
+            padx=5,
+            pady=5,
+            sticky="ew"
+        )
+
+        # Second row: Weight Graph and BMI Graph
 
         self.graph_button = ttk.Button(
             button_frame,
@@ -612,7 +620,13 @@ class WeightRecorderGUI:
             command=self.toggle_graph_window
         )
 
-        self.graph_button.pack(side="left", padx=5)
+        self.graph_button.grid(
+            row=1,
+            column=0,
+            padx=5,
+            pady=5,
+            sticky="ew"
+        )
 
         self.bmi_button = ttk.Button(
             button_frame,
@@ -620,7 +634,25 @@ class WeightRecorderGUI:
             command=self.toggle_bmi_graph_window
         )
 
-        self.bmi_button.pack(side="left", padx=5)
+        self.bmi_button.grid(
+            row=1,
+            column=1,
+            padx=5,
+            pady=5,
+            sticky="ew"
+        )
+
+        # Make both button columns equal in width
+
+        button_frame.columnconfigure(
+            0, weight=1, uniform="buttons"
+        )
+
+        button_frame.columnconfigure(
+            1, weight=1, uniform="buttons"
+        )
+
+        # Display weight and BMI results
 
         ttk.Label(
             main_frame,
@@ -628,6 +660,8 @@ class WeightRecorderGUI:
             font=("Helvetica", 14),
             justify="center"
         ).pack(pady=10)
+
+        # Set keyboard focus
 
         self.weight_entry.focus_set()
 
@@ -665,9 +699,9 @@ class WeightRecorderGUI:
 
         self.graph_window.title("Weight History")
 
-        self.graph_window.geometry("800x500+470+100")
+        self.graph_window.geometry("600x325+590+75")
 
-        self.graph_window.minsize(500, 350)
+        self.graph_window.minsize(500, 150)
 
         graph_frame = ttk.Frame(
             self.graph_window,
