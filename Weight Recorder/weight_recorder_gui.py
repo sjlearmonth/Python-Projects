@@ -67,6 +67,139 @@ class WeightRecorderGUI:
 
         destination_directory = project_directory / "data"
 
+        filenames = ["corrina.json", "stephen.json"]
+
+        git = "/opt/homebrew/bin/git"
+
+        git_environment = os.environ.copy()
+
+        git_environment["PATH"] = (
+            "/opt/homebrew/bin:"
+            "/opt/homebrew/sbin:"
+            "/usr/local/bin:"
+            "/usr/bin:"
+            "/bin:"
+            "/usr/sbin:"
+            "/sbin"
+        )
+
+        git_environment["GIT_TERMINAL_PROMPT"] = "0"
+
+        def run_git(*arguments, check=True):
+
+            return subprocess.run(
+                [git, *arguments],
+                cwd=project_directory,
+                env=git_environment,
+                check=check,
+                capture_output=True,
+                text=True,
+                timeout=60
+            )
+
+        try:
+
+            destination_directory.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+            # Check that the current branch is main.
+
+            branch = run_git(
+                "branch", "--show-current"
+            ).stdout.strip()
+
+            if branch != "main":
+                raise RuntimeError(
+                    f"Expected branch main, found {branch}."
+                )
+
+            # Copy the JSON files.
+
+            for filename in filenames:
+                shutil.copy2(
+                    source_directory / filename,
+                    destination_directory / filename
+                )
+
+            # Stage the updated JSON files.
+
+            run_git(
+                "add",
+                "--",
+                "data/corrina.json",
+                "data/stephen.json"
+            )
+
+            # Check whether the JSON files have changed.
+
+            result = run_git(
+                "diff",
+                "--cached",
+                "--quiet",
+                "--",
+                "data/corrina.json",
+                "data/stephen.json",
+                check=False
+            )
+
+            # Commit the updated JSON files.
+
+            if result.returncode == 1:
+
+                run_git(
+                    "commit",
+                    "-m",
+                    f"Update weight records: {date.today():%d-%m-%Y}",
+                    "--",
+                    "data/corrina.json",
+                    "data/stephen.json"
+                )
+
+            elif result.returncode != 0:
+
+                raise RuntimeError(
+                    result.stderr or
+                    "Unable to check Git changes."
+                )
+
+            # Upload the committed files to GitHub.
+
+            run_git("push", "origin", "main")
+
+            return True
+
+        except subprocess.CalledProcessError as error:
+
+            messagebox.showerror(
+                "GitHub Backup Failed",
+                error.stderr or error.stdout or str(error)
+            )
+
+            return False
+
+        except (OSError, subprocess.SubprocessError,
+                RuntimeError) as error:
+
+            messagebox.showerror(
+                "GitHub Backup Failed",
+                str(error)
+            )
+
+            return False
+
+        project_directory = (
+                Path.home() / "Python Projects" / "Weight Recorder"
+        )
+
+        source_directory = (
+                Path.home() / "Library" / "Application Support"
+                / "Weight Recorder"
+        )
+
+        destination_directory = project_directory / "data"
+
         destination_directory.mkdir(
             parents=True,
             exist_ok=True
