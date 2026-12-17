@@ -44,18 +44,6 @@
    '/Users/StephenLearmonth/Python Projects/Weight '
    'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_inspect.py',
    'PYSOURCE'),
-  ('pyi_rth_pkgutil',
-   '/Users/StephenLearmonth/Python Projects/Weight '
-   'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_pkgutil.py',
-   'PYSOURCE'),
-  ('pyi_rth_multiprocessing',
-   '/Users/StephenLearmonth/Python Projects/Weight '
-   'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_multiprocessing.py',
-   'PYSOURCE'),
-  ('pyi_rth_mplconfig',
-   '/Users/StephenLearmonth/Python Projects/Weight '
-   'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_mplconfig.py',
-   'PYSOURCE'),
   ('pyi_rth__tkinter',
    '/Users/StephenLearmonth/Python Projects/Weight '
    'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth__tkinter.py',

@@ -8,6 +8,7 @@ import numpy as np
 import subprocess
 import shutil
 from pathlib import Path
+import os
 
 class WeightRecorderGUI:
 
@@ -75,6 +76,18 @@ class WeightRecorderGUI:
 
         git = "/opt/homebrew/bin/git"
 
+        git_environment = os.environ.copy()
+
+        git_environment["PATH"] = (
+            "/opt/homebrew/bin:"
+            "/opt/homebrew/sbin:"
+            "/usr/local/bin:"
+            "/usr/bin:"
+            "/bin:"
+            "/usr/sbin:"
+            "/sbin"
+        )
+
         try:
 
             for filename in filenames:
@@ -84,9 +97,13 @@ class WeightRecorderGUI:
                 )
 
             subprocess.run(
-                [git, "add", "data/corrina.json", "data/stephen.json"],
+                [git, "push", "origin", "main"],
                 cwd=project_directory,
-                check=True
+                env=git_environment,
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=60
             )
 
             result = subprocess.run(
@@ -132,6 +149,24 @@ class WeightRecorderGUI:
                 "GitHub Backup Failed",
                 str(error)
             )
+
+        except subprocess.CalledProcessError as error:
+
+            messagebox.showerror(
+                "GitHub Backup Failed",
+                error.stderr or error.stdout or str(error)
+            )
+
+            return False
+
+        except (OSError, subprocess.SubprocessError, RuntimeError) as error:
+
+            messagebox.showerror(
+                "GitHub Backup Failed",
+                str(error)
+            )
+
+            return False
 
             return False
 
