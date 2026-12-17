@@ -35,15 +35,13 @@ class WeightRecorderGUI:
 
         self.result = tk.StringVar(value="")
 
+        self.current_graph = "weight"
+
         self.create_widgets()
 
         self.create_graph_window()
 
-        self.create_bmi_graph_window()
-
-        self.update_graph()
-
-        self.update_bmi_graph()
+        self.refresh_graph()
 
         self.root.bind_all("<KeyPress-q>", self.quit_application)
 
@@ -189,140 +187,6 @@ class WeightRecorderGUI:
 
             return False
 
-        project_directory = (
-                Path.home() / "Python Projects" / "Weight Recorder"
-        )
-
-        source_directory = (
-                Path.home() / "Library" / "Application Support"
-                / "Weight Recorder"
-        )
-
-        destination_directory = project_directory / "data"
-
-        destination_directory.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
-        filenames = ["corrina.json", "stephen.json"]
-
-        git = "/opt/homebrew/bin/git"
-
-        git_environment = os.environ.copy()
-
-        git_environment["PATH"] = (
-            "/opt/homebrew/bin:"
-            "/opt/homebrew/sbin:"
-            "/usr/local/bin:"
-            "/usr/bin:"
-            "/bin:"
-            "/usr/sbin:"
-            "/sbin"
-        )
-
-        try:
-
-            for filename in filenames:
-                shutil.copy2(
-                    source_directory / filename,
-                    destination_directory / filename
-                )
-
-            subprocess.run(
-                [git, "push", "origin", "main"],
-                cwd=project_directory,
-                env=git_environment,
-                check=True,
-                capture_output=True,
-                text=True,
-                timeout=60
-            )
-
-            result = subprocess.run(
-                [
-                    git, "diff", "--cached", "--quiet",
-                    "--", "data/corrina.json", "data/stephen.json"
-                ],
-                cwd=project_directory
-            )
-
-            if result.returncode == 1:
-
-                subprocess.run(
-                    [
-                        git,
-                        "commit",
-                        "-m",
-                        f"Update weight records: {date.today():%d-%m-%Y}",
-                        "--",
-                        "data/corrina.json",
-                        "data/stephen.json"
-                    ],
-                    cwd=project_directory,
-                    check=True
-                )
-
-            elif result.returncode != 0:
-
-                raise RuntimeError("Unable to check Git changes.")
-
-            subprocess.run(
-                [git, "push"],
-                cwd=project_directory,
-                check=True,
-                timeout=60
-            )
-
-            return True
-
-        except (OSError, subprocess.SubprocessError, RuntimeError) as error:
-
-            messagebox.showerror(
-                "GitHub Backup Failed",
-                str(error)
-            )
-
-        except subprocess.CalledProcessError as error:
-
-            messagebox.showerror(
-                "GitHub Backup Failed",
-                error.stderr or error.stdout or str(error)
-            )
-
-            return False
-
-        except (OSError, subprocess.SubprocessError, RuntimeError) as error:
-
-            messagebox.showerror(
-                "GitHub Backup Failed",
-                str(error)
-            )
-
-            return False
-
-            return False
-
-    def hide_bmi_graph_window(self):
-
-        self.bmi_graph_window.withdraw()
-
-        self.bmi_button.configure(text="Show BMI")
-
-    def toggle_bmi_graph_window(self):
-
-        if self.bmi_graph_window.state() == "withdrawn":
-
-            self.bmi_graph_window.deiconify()
-
-            self.bmi_graph_window.lift()
-
-            self.bmi_button.configure(text="Hide BMI")
-
-        else:
-
-            self.hide_bmi_graph_window()
-
     def update_bmi_graph(self):
 
         VISIBLE_WEEKS = 10
@@ -368,15 +232,15 @@ class WeightRecorderGUI:
 
         x = np.arange(start_week, number_of_weeks)
 
-        self.bmi_axes.clear()
+        self.axes.clear()
 
-        self.bmi_axes.set_facecolor("palegreen")
+        self.axes.set_facecolor("palegreen")
 
-        self.bmi_figure.set_facecolor("honeydew")
+        self.figure.set_facecolor("honeydew")
 
         if number_of_weeks > 0:
 
-            self.bmi_axes.plot(
+            self.axes.plot(
                 x,
                 stephen_bmi,
                 color="blue",
@@ -386,7 +250,7 @@ class WeightRecorderGUI:
                 label="Stephen"
             )
 
-            self.bmi_axes.plot(
+            self.axes.plot(
                 x,
                 corrina_bmi,
                 color="hotpink",
@@ -396,27 +260,27 @@ class WeightRecorderGUI:
                 label="Corrina"
             )
 
-            self.bmi_axes.legend()
+            self.axes.legend()
 
         else:
 
-            self.bmi_axes.text(
+            self.axes.text(
                 0.5,
                 0.5,
                 "Waiting for both weights to be recorded",
-                transform=self.bmi_axes.transAxes,
+                transform=self.axes.transAxes,
                 horizontalalignment="center",
                 verticalalignment="center"
             )
 
-        self.bmi_axes.set_xticks(
+        self.axes.set_xticks(
             np.arange(
                 start_week,
                 start_week + VISIBLE_WEEKS
             )
         )
 
-        self.bmi_axes.set_xticklabels(
+        self.axes.set_xticklabels(
             [
                 f"Week {week + 1}"
                 for week in range(
@@ -428,63 +292,22 @@ class WeightRecorderGUI:
             ha="right"
         )
 
-        self.bmi_axes.set_xlim(
+        self.axes.set_xlim(
             start_week - 0.5,
             start_week + VISIBLE_WEEKS - 0.5
         )
 
-        self.bmi_axes.set_title("Weekly BMI History")
+        self.axes.set_title("Weekly BMI History")
 
-        self.bmi_axes.set_xlabel("Week")
+        self.axes.set_xlabel("Week")
 
-        self.bmi_axes.set_ylabel("BMI (kg/m²)")
+        self.axes.set_ylabel("BMI (kg/m²)")
 
-        self.bmi_axes.grid(True, alpha=0.3)
+        self.axes.grid(True, alpha=0.3)
 
-        self.bmi_figure.tight_layout()
+        self.figure.tight_layout()
 
-        self.bmi_canvas.draw()
-
-    def create_bmi_graph_window(self):
-
-        self.bmi_graph_window = tk.Toplevel(self.root)
-
-        self.bmi_graph_window.title("BMI History")
-
-        self.bmi_graph_window.geometry("600x250+590+440")
-
-        self.bmi_graph_window.minsize(500, 150)
-
-        bmi_frame = ttk.Frame(
-            self.bmi_graph_window,
-            padding=10
-        )
-
-        bmi_frame.pack(fill="both", expand=True)
-
-        self.bmi_figure = Figure(
-            figsize=(8, 5),
-            dpi=100
-        )
-
-        self.bmi_axes = self.bmi_figure.add_subplot(111)
-
-        self.bmi_canvas = FigureCanvasTkAgg(
-            self.bmi_figure,
-            master=bmi_frame
-        )
-
-        self.bmi_canvas.get_tk_widget().pack(
-            fill="both",
-            expand=True
-        )
-
-        self.bmi_graph_window.protocol(
-            "WM_DELETE_WINDOW",
-            self.hide_bmi_graph_window
-        )
-
-        self.bmi_graph_window.withdraw()
+        self.canvas.draw()
 
     def quit_application(self, event=None):
 
@@ -612,31 +435,18 @@ class WeightRecorderGUI:
             sticky="ew"
         )
 
-        # Second row: Weight Graph and BMI Graph
+        # Second row: toggle the shared graph window
 
         self.graph_button = ttk.Button(
             button_frame,
-            text="Hide Graph",
-            command=self.toggle_graph_window
+            text="Show BMI Chart",
+            command=self.toggle_graph
         )
 
         self.graph_button.grid(
             row=1,
             column=0,
-            padx=5,
-            pady=5,
-            sticky="ew"
-        )
-
-        self.bmi_button = ttk.Button(
-            button_frame,
-            text="Show BMI",
-            command=self.toggle_bmi_graph_window
-        )
-
-        self.bmi_button.grid(
-            row=1,
-            column=1,
+            columnspan=2,
             padx=5,
             pady=5,
             sticky="ew"
@@ -665,33 +475,11 @@ class WeightRecorderGUI:
 
         self.weight_entry.focus_set()
 
-    def toggle_graph_window(self):
-
-        if self.graph_window.state() == "withdrawn":
-
-            self.graph_window.deiconify()
-
-            self.graph_window.lift()
-
-            self.graph_button.configure(text="Hide Graph")
-
-        else:
-
-            self.graph_window.withdraw()
-
-            self.graph_button.configure(text="Show Graph")
-
     def clear_default_weight(self, event=None):
 
         if self.weight_input.get() == "0.0":
 
             self.weight_input.set("")
-
-    def show_graph_window(self):
-
-        self.graph_window.deiconify()
-
-        self.graph_window.lift()
 
     def create_graph_window(self):
 
@@ -699,9 +487,16 @@ class WeightRecorderGUI:
 
         self.graph_window.title("Weight History")
 
-        self.graph_window.geometry("600x325+590+75")
+        self.root.update_idletasks()
+        graph_x = self.root.winfo_x() + self.root.winfo_width() + 20
+        graph_y = self.root.winfo_y()
+        available_width = self.root.winfo_screenwidth() - graph_x - 20
+        graph_width = max(300, min(700, available_width))
 
-        self.graph_window.minsize(500, 150)
+        self.graph_window.geometry(
+            f"{graph_width}x450+{graph_x}+{graph_y}"
+        )
+        self.graph_window.minsize(300, 250)
 
         graph_frame = ttk.Frame(
             self.graph_window,
@@ -738,8 +533,39 @@ class WeightRecorderGUI:
     def hide_graph_window(self):
 
         self.graph_window.withdraw()
+        self.graph_button.configure(
+            text="Show Weight Graph" if self.current_graph == "weight"
+            else "Show BMI Chart"
+        )
 
-        self.graph_button.configure(text="Show Graph")
+    def toggle_graph(self):
+
+        # If the window was closed, reopen the current chart first.
+        if self.graph_window.state() != "withdrawn":
+            self.current_graph = (
+                "bmi" if self.current_graph == "weight" else "weight"
+            )
+
+        self.graph_window.deiconify()
+        self.refresh_graph()
+        self.graph_window.lift()
+
+    def refresh_graph(self):
+
+        if self.current_graph == "weight":
+            self.graph_window.title("Weight History")
+            self.graph_button.configure(text="Show BMI Chart")
+            self.update_graph()
+        else:
+            self.graph_window.title("BMI History")
+            self.graph_button.configure(text="Show Weight Graph")
+            self.update_bmi_graph()
+
+        if self.graph_window.state() == "withdrawn":
+            self.graph_button.configure(
+                text="Show Weight Graph" if self.current_graph == "weight"
+                else "Show BMI Chart"
+            )
 
     def record_weight(self):
 
@@ -797,9 +623,7 @@ class WeightRecorderGUI:
             "Weight successfully recorded."
         )
 
-        self.update_graph()
-
-        self.update_bmi_graph()
+        self.refresh_graph()
 
     def clear_input(self):
 
@@ -815,7 +639,7 @@ class WeightRecorderGUI:
 
         self.clear_input()
 
-        self.update_graph()
+        self.refresh_graph()
 
     def update_graph(self):
 
@@ -871,6 +695,8 @@ class WeightRecorderGUI:
         self.axes.clear()
 
         self.axes.set_facecolor("green")
+
+        self.figure.set_facecolor("white")
 
         if number_of_weeks > 0:
 
