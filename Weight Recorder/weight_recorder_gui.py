@@ -13,7 +13,7 @@ class WeightRecorderGUI:
         self.root = root
 
         self.root.title("Weight Recorder")
-        self.root.geometry("400x500+50+100")
+        self.root.geometry("520x500+50+100")
         self.root.minsize(400, 450)
 
         self.users = {
@@ -35,11 +35,198 @@ class WeightRecorderGUI:
 
         self.create_graph_window()
 
+        self.create_bmi_graph_window()
+
         self.update_graph()
+
+        self.update_bmi_graph()
 
         self.root.bind_all("<KeyPress-q>", self.quit_application)
 
         self.root.bind_all("<KeyPress-Q>", self.quit_application)
+
+    def hide_bmi_graph_window(self):
+
+        self.bmi_graph_window.withdraw()
+
+        self.bmi_button.configure(text="Show BMI")
+
+    def toggle_bmi_graph_window(self):
+
+        if self.bmi_graph_window.state() == "withdrawn":
+
+            self.bmi_graph_window.deiconify()
+
+            self.bmi_graph_window.lift()
+
+            self.bmi_button.configure(text="Hide BMI")
+
+        else:
+
+            self.hide_bmi_graph_window()
+
+    def update_bmi_graph(self):
+
+        VISIBLE_WEEKS = 10
+
+        stephen = self.users["Stephen"]
+        corrina = self.users["Corrina"]
+
+        stephen_history = sorted(
+            stephen.weight_history.items(),
+            key=lambda item: datetime.strptime(
+                item[0], "%d-%m-%Y"
+            )
+        )
+
+        corrina_history = sorted(
+            corrina.weight_history.items(),
+            key=lambda item: datetime.strptime(
+                item[0], "%d-%m-%Y"
+            )
+        )
+
+        number_of_weeks = min(
+            len(stephen_history),
+            len(corrina_history)
+        )
+
+        start_week = max(
+            0,
+            number_of_weeks - VISIBLE_WEEKS
+        )
+
+        stephen_bmi = []
+        corrina_bmi = []
+
+        for week in range(start_week, number_of_weeks):
+            stephen_bmi.append(
+                stephen_history[week][1]["BMI"]
+            )
+
+            corrina_bmi.append(
+                corrina_history[week][1]["BMI"]
+            )
+
+        x = np.arange(start_week, number_of_weeks)
+
+        self.bmi_axes.clear()
+
+        self.bmi_axes.set_facecolor("palegreen")
+
+        self.bmi_figure.set_facecolor("honeydew")
+
+        if number_of_weeks > 0:
+
+            self.bmi_axes.plot(
+                x,
+                stephen_bmi,
+                color="blue",
+                marker="o",
+                markersize=6,
+                linewidth=2,
+                label="Stephen"
+            )
+
+            self.bmi_axes.plot(
+                x,
+                corrina_bmi,
+                color="hotpink",
+                marker="o",
+                markersize=6,
+                linewidth=2,
+                label="Corrina"
+            )
+
+            self.bmi_axes.legend()
+
+        else:
+
+            self.bmi_axes.text(
+                0.5,
+                0.5,
+                "Waiting for both weights to be recorded",
+                transform=self.bmi_axes.transAxes,
+                horizontalalignment="center",
+                verticalalignment="center"
+            )
+
+        self.bmi_axes.set_xticks(
+            np.arange(
+                start_week,
+                start_week + VISIBLE_WEEKS
+            )
+        )
+
+        self.bmi_axes.set_xticklabels(
+            [
+                f"Week {week + 1}"
+                for week in range(
+                start_week,
+                start_week + VISIBLE_WEEKS
+            )
+            ],
+            rotation=45,
+            ha="right"
+        )
+
+        self.bmi_axes.set_xlim(
+            start_week - 0.5,
+            start_week + VISIBLE_WEEKS - 0.5
+        )
+
+        self.bmi_axes.set_title("Weekly BMI History")
+
+        self.bmi_axes.set_xlabel("Week")
+
+        self.bmi_axes.set_ylabel("BMI (kg/m²)")
+
+        self.bmi_axes.grid(True, alpha=0.3)
+
+        self.bmi_figure.tight_layout()
+
+        self.bmi_canvas.draw()
+
+    def create_bmi_graph_window(self):
+
+        self.bmi_graph_window = tk.Toplevel(self.root)
+
+        self.bmi_graph_window.title("BMI History")
+
+        self.bmi_graph_window.geometry("800x500+470+150")
+
+        self.bmi_graph_window.minsize(500, 350)
+
+        bmi_frame = ttk.Frame(
+            self.bmi_graph_window,
+            padding=10
+        )
+
+        bmi_frame.pack(fill="both", expand=True)
+
+        self.bmi_figure = Figure(
+            figsize=(8, 5),
+            dpi=100
+        )
+
+        self.bmi_axes = self.bmi_figure.add_subplot(111)
+
+        self.bmi_canvas = FigureCanvasTkAgg(
+            self.bmi_figure,
+            master=bmi_frame
+        )
+
+        self.bmi_canvas.get_tk_widget().pack(
+            fill="both",
+            expand=True
+        )
+
+        self.bmi_graph_window.protocol(
+            "WM_DELETE_WINDOW",
+            self.hide_bmi_graph_window
+        )
+
+        self.bmi_graph_window.withdraw()
 
     def quit_application(self, event=None):
 
@@ -167,6 +354,14 @@ class WeightRecorderGUI:
         )
 
         self.graph_button.pack(side="left", padx=5)
+
+        self.bmi_button = ttk.Button(
+            button_frame,
+            text="Show BMI",
+            command=self.toggle_bmi_graph_window
+        )
+
+        self.bmi_button.pack(side="left", padx=5)
 
         ttk.Label(
             main_frame,
@@ -310,6 +505,8 @@ class WeightRecorderGUI:
         )
 
         self.update_graph()
+
+        self.update_bmi_graph()
 
     def clear_input(self):
 
