@@ -20,3 +20,16 @@ if [[ "${PWD:t}" == "MMAWC Dialler" ]]; then
     git push
 
 fi
+
+# Update GitHub repo for Shelly EM Monitor
+if [[ "${PWD:t}" == "Shelly EM Monitor" ]]; then
+
+    git ls-files -z -d | xargs -0 git rm
+    
+    git commit -m "Delete files from git status"
+    git add .
+    git commit -m "Update changes"
+    git push
+
+fi
+
