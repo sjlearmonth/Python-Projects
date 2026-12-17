@@ -213,6 +213,8 @@ class WeightRecord:
 
 # corrina = { "10-12-2026" : convert(263.4) }
 # stephen = { "10-12-2026" : convert(224.8) }
+# corrina = { "17-12-2026" : convert(257.7) }
+# stephen = { "17-12-2026" : convert(227.5) }
 
 print("####################################################")
 print("#                                                  #")
