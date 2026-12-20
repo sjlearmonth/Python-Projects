@@ -10,7 +10,7 @@ import time
 #  the BlackHole 2 channel recording module while calling the
 #  competition line via my iPhone 12 Pro. Gain is applied to
 #  the recording if necessary and it is then down-sampled
-#  from 24Khz to 8Kz and saved as NumPy float32 values in a
+#  from 48KHz to 8KHz and saved as NumPy float32 values in a
 #  .WAV file.
 #
 #############################################################
@@ -29,11 +29,11 @@ def find_blackhole_device():
 
 BLACKHOLE_DEVICE = find_blackhole_device()
 SAMPLE_RATE = 48_000
-RECORD_DURATION = 10
+RECORD_DURATION = 60
 START_DELAY = 10
 # RECORDED_FILENAME = "../Master/resources/full_dialogues/maximum_entries_reached/MAXIMUM_ENTRIES_REACHED.wav"
 RECORDED_FILENAME = ("../Master/resources/full_dialogues/free_entries_remaining"
-                     "/FREE_ENTRIES_REMAINING_ORIG_NEW.wav")
+                     "/FREE_ENTRIES_REMAINING_ORIG.wav")
 
 print("*******************************************")
 print("      BlackHole 2ch Recording Tool         ")

@@ -17,8 +17,8 @@ def find_blackhole_device():
 
 BLACKHOLE_DEVICE = find_blackhole_device()
 SAMPLE_RATE = 48_000
-RECORD_DURATION = 10
-START_DELAY = 10
+RECORD_DURATION = 60
+START_DELAY = 8
 RECORDED_FILENAME = "BlackHole_2ch_recording.wav"
 
 print("*******************************************")
