@@ -2,7 +2,7 @@ from classes import *
 from scipy.io import wavfile
 
 # Read in the .WAV file of live call audio
-# Define the full pathname to the .AWV file where the recorded live call
+# Define the full pathname to the .WAV file where the recorded live call
 # audio is located
 
 LIVE_CALL_AUDIO_DIR = Path("../Master/resources/full_dialogues/free_entries_remaining/")
