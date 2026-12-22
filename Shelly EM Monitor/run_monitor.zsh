@@ -1,4 +1,3 @@
-
 #!/bin/zsh
 
 cd "$(dirname "$0")" || exit 1
@@ -15,4 +14,4 @@ fi
 
 export MQTT_PASSWORD
 
-exec .venv/bin/python main.py
+exec .venv/bin/python -u main.py
