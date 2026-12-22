@@ -10,7 +10,7 @@ from queue import Queue, Empty
 from shelly_control import download_energy_data
 
 UK = ZoneInfo('Europe/London')
-CSV_FILE = Path(__file__).with_name('em_data.csv')
+CSV_FILE = Path.home() / 'Library' / 'Application Support' / 'Shelly EM Monitor' / 'em_data.csv'
 
 
 def calculate(data, day):
@@ -97,7 +97,10 @@ class EnergyMonitorGUI:
         def worker():
             try:
                 data = download_energy_data()
-                CSV_FILE.write_text(data, encoding='utf-8')
+                CSV_FILE.parent.mkdir(parents=True, exist_ok=True)
+                temporary = CSV_FILE.with_suffix('.tmp')
+                temporary.write_text(data, encoding='utf-8')
+                temporary.replace(CSV_FILE)
                 self.queue.put(('csv', data))
             except Exception as exc:
                 self.queue.put(('error', str(exc)))
