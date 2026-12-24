@@ -127,6 +127,8 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
 
     LIVE_CALL_BLOCKS_PER_SEC = int(LIVE_CALL_SAMPLE_RATE / LIVE_CALL_BLOCK_SIZE)
 
+    NUM_OF_SINC_INT_FILTER_TAPS = 33
+
     # Define the constants for the low-pass linear-phase response
     # FIR filter
     NUM_OF_FILTER_TAPS = 127; CUTOFF_FREQ = 3_600
@@ -161,7 +163,8 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
         # start of the extracted speech reference in the live call
         # audio sampled at 48 kHz
         LIVE_CALL_ESR_TIME_START = extract["start"]
-        LIVE_CALL_ESR_SAMPLE_START = int(LIVE_CALL_ESR_TIME_START * LIVE_CALL_SAMPLE_RATE)
+        LIVE_CALL_ESR_SAMPLE_START = int(LIVE_CALL_ESR_TIME_START * LIVE_CALL_SAMPLE_RATE) - \
+                                     int( ( NUM_OF_SINC_INT_FILTER_TAPS - 1 ) / 2 )
 
         if PRINT_DEBUG_ON:
 
@@ -179,7 +182,8 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
 
         # Compute the sample index marking the end of the extracted speech reference
         # in the live call audio when sampled at 48 kHz
-        LIVE_CALL_ESR_SAMPLE_END = (LIVE_CALL_ESR_SAMPLE_START + LIVE_CALL_ESR_SAMPLE_DURATION)
+        LIVE_CALL_ESR_SAMPLE_END = (LIVE_CALL_ESR_SAMPLE_START + LIVE_CALL_ESR_SAMPLE_DURATION) + \
+                                   int((NUM_OF_SINC_INT_FILTER_TAPS - 1) / 2)
 
         if PRINT_DEBUG_ON:
 
