@@ -191,6 +191,9 @@ class WeightRecorderGUI:
 
         VISIBLE_WEEKS = 10
 
+        HEALTHY_BMI_MIN = 18.5
+        HEALTHY_BMI_MAX = 24.9
+
         stephen = self.users["Stephen"]
         corrina = self.users["Corrina"]
 
@@ -222,6 +225,7 @@ class WeightRecorderGUI:
         corrina_bmi = []
 
         for week in range(start_week, number_of_weeks):
+
             stephen_bmi.append(
                 stephen_history[week][1]["BMI"]
             )
@@ -234,9 +238,40 @@ class WeightRecorderGUI:
 
         self.axes.clear()
 
-        self.axes.set_facecolor("palegreen")
+        self.axes.set_facecolor("white")
 
         self.figure.set_facecolor("honeydew")
+
+        # Shade the entire healthy BMI region.
+
+        self.axes.axhspan(
+            HEALTHY_BMI_MIN,
+            HEALTHY_BMI_MAX,
+            facecolor="lightgreen",
+            alpha=0.5,
+            label="Healthy BMI range",
+            zorder=0
+        )
+
+        # Lower healthy BMI boundary.
+
+        self.axes.axhline(
+            y=HEALTHY_BMI_MIN,
+            color="darkgreen",
+            linestyle="--",
+            linewidth=1.5
+        )
+
+        # Upper healthy BMI boundary.
+
+        self.axes.axhline(
+            y=HEALTHY_BMI_MAX,
+            color="darkgreen",
+            linestyle="--",
+            linewidth=1.5
+        )
+
+        # Plot the recorded BMI values.
 
         if number_of_weeks > 0:
 
@@ -247,7 +282,8 @@ class WeightRecorderGUI:
                 marker="o",
                 markersize=6,
                 linewidth=2,
-                label="Stephen"
+                label="Stephen",
+                zorder=3
             )
 
             self.axes.plot(
@@ -257,10 +293,9 @@ class WeightRecorderGUI:
                 marker="o",
                 markersize=6,
                 linewidth=2,
-                label="Corrina"
+                label="Corrina",
+                zorder=3
             )
-
-            self.axes.legend()
 
         else:
 
@@ -273,6 +308,13 @@ class WeightRecorderGUI:
                 verticalalignment="center"
             )
 
+        self.axes.legend(
+            loc="upper right",
+            fontsize=8
+        )
+
+        # Configure the horizontal axis.
+
         self.axes.set_xticks(
             np.arange(
                 start_week,
@@ -284,9 +326,9 @@ class WeightRecorderGUI:
             [
                 f"Week {week + 1}"
                 for week in range(
-                start_week,
-                start_week + VISIBLE_WEEKS
-            )
+                    start_week,
+                    start_week + VISIBLE_WEEKS
+                )
             ],
             rotation=45,
             ha="right"
@@ -297,11 +339,19 @@ class WeightRecorderGUI:
             start_week + VISIBLE_WEEKS - 0.5
         )
 
+        # Configure the vertical axis.
+
+        self.axes.set_ylim(
+            bottom=17.0
+        )
+
         self.axes.set_title("Weekly BMI History")
 
         self.axes.set_xlabel("Week")
 
         self.axes.set_ylabel("BMI (kg/m²)")
+
+        self.axes.set_axisbelow(True)
 
         self.axes.grid(True, alpha=0.3)
 

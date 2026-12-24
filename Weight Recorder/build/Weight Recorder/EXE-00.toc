@@ -72,7 +72,7 @@
  [],
  False,
  False,
- 1798111473,
+ 1798112434,
  [('runw',
    '/Users/StephenLearmonth/Python Projects/Weight '
    'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/bootloader/Darwin-64bit/runw',
