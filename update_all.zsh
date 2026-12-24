@@ -1,3 +1,5 @@
+#!/bin/zsh
+
 # Update GitHub repo for Weight Recorder
 if [[ "${PWD:t}" == "Weight Recorder" ]]; then
 
@@ -24,6 +26,7 @@ fi
 # Update GitHub repo for Shelly EM Monitor
 if [[ "${PWD:t}" == "Shelly EM Monitor" ]]; then
 
+    echo "Got here"
     git ls-files -z -d | xargs -0 git rm
     
     git commit -m "Delete files from git status"

@@ -5,6 +5,7 @@
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/MMAWC Dialler/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/Weight Recorder/.venv" />
+      <excludeFolder url="file://$MODULE_DIR$/Shelly EM Monitor/.venv" />
     </content>
     <orderEntry type="jdk" jdkName="~/Python Projects/Weight Recorder/.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
