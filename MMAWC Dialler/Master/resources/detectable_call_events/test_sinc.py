@@ -42,9 +42,62 @@ NUMBER_OF_CYCLES = 4
 
 samples = np.arange(NUMBER_OF_CYCLES * SAMPLES_PER_CYCLE)
 
+samples_5 = np.arange(NUMBER_OF_CYCLES * SAMPLES_PER_CYCLE) + 0.5
+
 test_audio_in = np.sin(2 * np.pi * samples / SAMPLES_PER_CYCLE)
 
-test_audio_out = compute_fract_sinc_ip(test_audio_in, 1.0)
+print(test_audio_in.shape)
+
+prev_audio_in = np.sin(2 * np.pi * np.arange(-16, 0) / SAMPLES_PER_CYCLE)
+
+print(prev_audio_in.shape)
+
+next_audio_in = np.sin(2 * np.pi * np.arange(NUMBER_OF_CYCLES * SAMPLES_PER_CYCLE + 16) /
+                       SAMPLES_PER_CYCLE)
+next_audio_in = next_audio_in[-16:]
+
+print(next_audio_in.shape)
+
+ext_test_audio_in = np.concatenate((
+    prev_audio_in,
+    test_audio_in,
+    next_audio_in
+))
+
+print(ext_test_audio_in.shape)
+
+test_audio_out = compute_fract_sinc_ip(ext_test_audio_in, 0.5)
+
+test_audio_out = test_audio_out[16:-16]
+
+
+
+plt.plot(test_audio_in, "b-")
+
+plt.plot(samples, test_audio_in,
+         color="blue",
+         marker="o",
+         linestyle="None",
+         markersize=5,
+         label="test audio in")
+
+plt.stem(samples_5, test_audio_out,
+         linefmt="r-", markerfmt="ro", basefmt=" ",
+         label="test audio out")
+
+
+plt.xlabel("Sample index")
+plt.ylabel("Amplitude")
+plt.title("Superimposed sinusoids")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+
+
+# plt.stem(samples, test_audio_in,
+#          linefmt="b-", markerfmt="bo", basefmt=" ",
+#          label="test audio in")
 
 # plt.plot(test_audio_in, "b-", test_audio_out, "r-")
 #
@@ -54,22 +107,6 @@ test_audio_out = compute_fract_sinc_ip(test_audio_in, 1.0)
 # plt.grid(True)
 #
 # plt.show()
-
-
-plt.stem(samples, test_audio_in,
-         linefmt="b-", markerfmt="bo", basefmt=" ",
-         label="test audio in")
-
-plt.stem(samples, test_audio_out,
-         linefmt="r-", markerfmt="ro", basefmt=" ",
-         label="test audio out")
-
-plt.xlabel("Sample index")
-plt.ylabel("Amplitude")
-plt.title("Superimposed sinusoids")
-plt.legend()
-plt.grid(True)
-plt.show()
 
 #
 # plt.stem(test_audio_in)
