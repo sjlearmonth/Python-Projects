@@ -755,7 +755,7 @@ class WeightRecorderGUI:
 
         self.axes.set_ylabel("Weight (lbs)")
 
-        self.axes.set_ylim(bottom=0)
+        self.axes.set_ylim(bottom=200)
 
         self.axes.set_axisbelow(True)
 
