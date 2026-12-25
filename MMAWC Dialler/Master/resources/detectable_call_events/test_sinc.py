@@ -35,7 +35,6 @@ def compute_fract_sinc_ip(audio_in_, frct_shft_):
 
     return audio_out_.astype(np.float32)
 
-
 SAMPLES_PER_CYCLE = 16
 
 NUMBER_OF_CYCLES = 4
@@ -68,9 +67,7 @@ print(ext_test_audio_in.shape)
 
 test_audio_out = compute_fract_sinc_ip(ext_test_audio_in, 0.5)
 
-test_audio_out = test_audio_out[16:-16]
-
-
+# test_audio_out = test_audio_out[16:-16]
 
 plt.plot(test_audio_in, "b-")
 
@@ -84,7 +81,6 @@ plt.plot(samples, test_audio_in,
 plt.stem(samples_5, test_audio_out,
          linefmt="r-", markerfmt="ro", basefmt=" ",
          label="test audio out")
-
 
 plt.xlabel("Sample index")
 plt.ylabel("Amplitude")

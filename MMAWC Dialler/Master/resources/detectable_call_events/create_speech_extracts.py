@@ -107,38 +107,43 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
     :return: None
     """
 
-    # Define the sampling rate used when recording the live call audio
+    # Define the sampling rate used when recording the live call audio stream
     LIVE_CALL_SAMPLE_RATE = 48_000
 
-    # Define the effective sampling rate of the Extracted Live Call Speech
-    # Reference for call event detection used after band-limited filtering
-    # of the extracted live call speech and down-sampling to 8KHz
-    ESR_SAMPLE_RATE = 8_000
+    # Define the sampling rate of the Extracted Speech Reference used
+    # for detection
+    DET_ESR_SAMPLE_RATE = 8_000
 
     # Define the full pathname to the .WAV file where the recorded
-    # live call audio is located
+    # live call audio samples is located
     LIVE_CALL_AUDIO_DIR = Path(f"../full_dialogues") / Path(dialogue_type_.name)
 
     # Define the down-sampling rate
-    DOWN_SAMPLING_RATE = int(LIVE_CALL_SAMPLE_RATE / ESR_SAMPLE_RATE)
+    DOWN_SAMPLING_RATE = int(LIVE_CALL_SAMPLE_RATE / DET_ESR_SAMPLE_RATE)
 
     # The number of stereo live call audio samples passed in each callback
     LIVE_CALL_BLOCK_SIZE = 2_400
 
+    # Define the number of blocks per second in the live call audio stream
     LIVE_CALL_BLOCKS_PER_SEC = int(LIVE_CALL_SAMPLE_RATE / LIVE_CALL_BLOCK_SIZE)
 
-    NUM_OF_SINC_INT_FILTER_TAPS = 33
+    # Define the number of filter taps for sinc interpolation
+    NUM_OF_SI_FILTER_TAPS = 33
 
-    # Define the constants for the low-pass linear-phase response
-    # FIR filter
+    # Define the transient length after Sinc Interpolation
+    SI_FILT_TRANS_LENGTH = int( NUM_OF_SI_FILTER_TAPS // 2 )
+
+    # Define constants for the low-pass linear-phase response
+    # bandlimited FIR filtering
     NUM_OF_FILTER_TAPS = 127; CUTOFF_FREQ = 3_600
 
-    # Read the live call sample rate and the live call stereo audio data
-    # from the .WAV file
+    # Define the filename of the recorded live call stereo audio .WAV file
     LIVE_CALL_AUDIO_FILENAME = f"{dialogue_type_.name}_TRIM.wav"
 
+    # Define the full file path to the .WAV file
     LIVE_CALL_AUDIO_FULL_PATH_TO_FILE = LIVE_CALL_AUDIO_DIR / LIVE_CALL_AUDIO_FILENAME
 
+    # Read the sample rate and stereo audio samples from the trimmed version of the .WAV file
     live_sample_rate, live_call_audio = read(LIVE_CALL_AUDIO_FULL_PATH_TO_FILE)
 
     # Generate FIR linear-phase low-pass filter co-efficients
@@ -151,29 +156,20 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
     # Create denominator co-efficients for FIR filter implementation
     DENOM_COEFFS = np.array([1.0], dtype=np.float32)
 
-    NUM_FRACT_OFFSETS = 10
+    # Define the number of fractional offsets
+    NUMBER_OF_FRACT_OFFSETS = 10
 
+    # Define the number of Extracted Speech References to be created
     NUMBER_OF_EXTRACTS = len(speech_extracts_info_) - 1
 
-    # Loop through list of speech extract data to create the speech extracts
-    # and save them to .WAV files
+    # Loop through list of extracts to be created
     for extract_index, extract in enumerate(speech_extracts_info_[:NUMBER_OF_EXTRACTS]):
 
         # Get the sample index into the live call audio marking the
         # start of the extracted speech reference in the live call
         # audio sampled at 48 kHz
         LIVE_CALL_ESR_TIME_START = extract["start"]
-        LIVE_CALL_ESR_SAMPLE_START = int(LIVE_CALL_ESR_TIME_START * LIVE_CALL_SAMPLE_RATE) - \
-                                     int( ( NUM_OF_SINC_INT_FILTER_TAPS - 1 ) / 2 )
-
-        if PRINT_DEBUG_ON:
-
-            print()
-            print(f"LIVE_CALL_ESR_SAMPLE_START: {LIVE_CALL_ESR_SAMPLE_START:_}")
-
-        else:
-
-            pass
+        LIVE_CALL_ESR_SAMPLE_START = int(LIVE_CALL_ESR_TIME_START * LIVE_CALL_SAMPLE_RATE) - SI_FILT_TRANS_LENGTH
 
         # Compute the number of samples equivalent to the duration of the
         # extracted speech reference sampled at 48 kHz
@@ -182,45 +178,13 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
 
         # Compute the sample index marking the end of the extracted speech reference
         # in the live call audio when sampled at 48 kHz
-        LIVE_CALL_ESR_SAMPLE_END = (LIVE_CALL_ESR_SAMPLE_START + LIVE_CALL_ESR_SAMPLE_DURATION) + \
-                                   int((NUM_OF_SINC_INT_FILTER_TAPS - 1) / 2)
+        LIVE_CALL_ESR_SAMPLE_END = (LIVE_CALL_ESR_SAMPLE_START + LIVE_CALL_ESR_SAMPLE_DURATION) + SI_FILT_TRANS_LENGTH
 
-        if PRINT_DEBUG_ON:
-
-            print(f"LIVE_CALL_ESR_SAMPLE_END: {LIVE_CALL_ESR_SAMPLE_END:_}")
-
-        else:
-
-            pass
-
-        # loop through list of sample offsets for each of the .WAV files
-        esr_len = 0; esr_block_count = 0
-
-        esr_detection_sample_start = int(LIVE_CALL_ESR_SAMPLE_START / DOWN_SAMPLING_RATE)
-
-        if PRINT_DEBUG_ON:
-
-            print(f"esr_detection_sample_start: {esr_detection_sample_start:_}")
-
-        else:
-
-            pass
-
-        esr_detection_sample_duration = int(LIVE_CALL_ESR_SAMPLE_DURATION / DOWN_SAMPLING_RATE)
-
-        if PRINT_DEBUG_ON:
-
-            print(f"esr_detection_sample_duration: {esr_detection_sample_duration:_}")
-
-        else:
-
-            pass
-
-        # Compute sinc filtering output
+        # Compute the sinc interpolated version of the live call esr
         sinc_input = live_call_audio[LIVE_CALL_ESR_SAMPLE_START:LIVE_CALL_ESR_SAMPLE_END, 0]
 
         # Generate list of 10 fractional offsets, 0.0, 0.1, ..., 0.8, 0.9
-        fract_offsets = [i / 10 for i in range(NUM_FRACT_OFFSETS)]
+        fract_offsets = [i / 10 for i in range(NUMBER_OF_FRACT_OFFSETS)]
 
         call_event_dir = Path(dialogue_type.name.lower()) / call_event_type_.name.lower()
 
@@ -233,6 +197,9 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
 
             # Perform fractional sinc interpolation
             sinc_output = compute_fract_sinc_ip(sinc_input, offset)
+
+            # Remove leading and trailing transient output samples
+            sinc_output = sinc_output[ SI_FILT_TRANS_LENGTH : -SI_FILT_TRANS_LENGTH ]
 
             # Create initial state of filter taps
             filter_state = np.zeros(NUM_OF_FILTER_TAPS - 1, dtype=np.float32)
@@ -250,60 +217,39 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
                 zi=filter_state
             )
 
-            # aew audio reference with no transient startup samples
-            aew_audio_ref_transients_removed = filter_output[(NUM_OF_FILTER_TAPS - 1):]
+            # Get the Live Call Extracted Speech Reference after Sinc-Interpolation, Filtering and
+            # Transient filter output Removed
+            lc_esr_siftr = filter_output[(NUM_OF_FILTER_TAPS - 1):]
 
-            # Live call audio down-sampled to 8KHz
-            live_call_audio_down_sampled = aew_audio_ref_transients_removed[::DOWN_SAMPLING_RATE]
-
-            # Select only the first filtered 8k audio samples containing the aew
-            esr_audio_selection = live_call_audio_down_sampled[esr_detection_sample_start:
-                                                            esr_detection_sample_start +
-                                                            esr_detection_sample_duration].copy()
-
-            if offset == 0:
-
-                esr_audio_ref_len = len(esr_audio_selection)
-                esr_audio_ref_blocks = esr_audio_ref_len / (LIVE_CALL_BLOCK_SIZE / DOWN_SAMPLING_RATE)
-
-            else:
-
-                pass
+            # Down Sample to 8KHz
+            esr_for_detection = lc_esr_siftr[::DOWN_SAMPLING_RATE]
 
             # Create full filename and filepath to the aew .WAV file
             ESR_FILENAME = f"SPEECH_EXTRACT_{int(offset * 10)}.wav"
             ESR_FULL_PATH_TO_FILE = next_speech_extract_dir / ESR_FILENAME
 
-            # Write the action event word "...thanks..." audio samples to a .WAV audio file
-            write(ESR_FULL_PATH_TO_FILE, ESR_SAMPLE_RATE, esr_audio_selection)
+            # Save the Extracted Speech Reference used for detection to .WAV file
+            write(ESR_FULL_PATH_TO_FILE, DET_ESR_SAMPLE_RATE, esr_for_detection)
 
+            # Compute the end of detection attempts block count
             DET_ATTEMPT_2_START = speech_extracts_info_[2]['start']
             END_OF_DET_ATTEMPTS = speech_extracts_info_[3]
             ESR_DURATION = speech_extracts_info_[0]["duration"]
 
-            # Construct end of detection attempt block count
+            # Construct JSON object from end of detection attempts block count
             json_data = { "EODA_BLOCK_COUNT" : int( ( DET_ATTEMPT_2_START + ESR_DURATION + END_OF_DET_ATTEMPTS) / 2 * LIVE_CALL_BLOCKS_PER_SEC )}
 
             abbreviation = "".join(
                 word[0] for word in call_event_type.name.split("_")
             ).lower()
 
-            # Create a local variable to hold the filename of the JSON file
+            # Create filename of the JSON file
             eoda_block_count_fname = f"{abbreviation}_eoda_block_count.json"
 
             # Save the sod esr detection block limits to the JSON file
             with open(eoda_block_count_fname, "w") as file:
 
                 json.dump(json_data, file, indent=4)
-
-        else:
-
-            pass
-
-        if PRINT_DEBUG_ON:
-
-            print(f"esr_audio_ref_len:    {esr_audio_ref_len:_}")
-            print(f"esr_audio_ref_blocks: {esr_audio_ref_blocks}")
 
         else:
 
