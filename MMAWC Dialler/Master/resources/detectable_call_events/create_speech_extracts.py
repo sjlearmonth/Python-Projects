@@ -55,29 +55,32 @@ class CallEventType(Enum):
     CONFIRMATION_OF_ENTRY = 3
 
 PRINT_DEBUG_ON = True
-# PRINT_DEBUG_ON = not PRINT_DEBUG_ON
+PRINT_DEBUG_ON = not PRINT_DEBUG_ON
 
 def compute_fract_sinc_ip(audio_in_, frct_shft_):
     """
-    Compute the fractional sinc interpolation of
-    the input NumPy 1d array of audio samples.
+    Compute fractional offset sinc interpolation of
+    the NumPy 1D array of audio samples at a given fractional offset.
+
     :param audio_in_:
     :param frct_shft_:
     :return: audio_out_
     """
 
-    NUM_OF_FILT_TAPS_BL_ = 33
+    # Define the number of filter taps for  filtering
+    NUMBER_OF_FILTER_TAPS = 33
 
-    delay = (NUM_OF_FILT_TAPS_BL_ - 1) // 2
+    # Define the delay
+    delay = NUMBER_OF_FILTER_TAPS // 2
 
     # Symmetric filter positions
-    n = np.arange(NUM_OF_FILT_TAPS_BL_) - delay
+    n = np.arange(NUMBER_OF_FILTER_TAPS) - delay
 
     # Fractional advance: y[k] ≈ x[k + fractional_offset]
     h = np.sinc(n + frct_shft_)
 
     # Apply Hamming window
-    h *= np.hamming(NUM_OF_FILT_TAPS_BL_)
+    h *= np.hamming(NUMBER_OF_FILTER_TAPS)
 
     # Normalize DC gain
     h /= np.sum(h)
