@@ -169,49 +169,54 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
     # Loop through list of extracts to be created
     for extract_index, extract in enumerate(speech_extracts_info_[:NUMBER_OF_EXTRACTS]):
 
-        # Get the sample index into the live call audio marking the
-        # start of the extracted speech reference in the live call
-        # audio sampled at 48 kHz
+        # Get the sample index in the live call audio marking the start of the extracted speech
+        # reference in the live call audio stream
         LIVE_CALL_ESR_TIME_START = extract["start"]
         LIVE_CALL_ESR_SAMPLE_START = int(LIVE_CALL_ESR_TIME_START * LIVE_CALL_SAMPLE_RATE) - SI_FILT_TRANS_LENGTH
 
-        # Compute the number of samples equivalent to the duration of the
-        # extracted speech reference sampled at 48 kHz
+        # Compute the number of samples representing the duration of the
+        # extracted speech reference in the live call audio stream
         LIVE_CALL_ESR_TIME_DURATION = extract["duration"]
         LIVE_CALL_ESR_SAMPLE_DURATION = int(LIVE_CALL_ESR_TIME_DURATION * LIVE_CALL_SAMPLE_RATE)
 
-        # Compute the sample index marking the end of the extracted speech reference
-        # in the live call audio when sampled at 48 kHz
+        # Compute the sample index for the end of the extracted speech reference
+        # in the live call audio
         LIVE_CALL_ESR_SAMPLE_END = (LIVE_CALL_ESR_SAMPLE_START + LIVE_CALL_ESR_SAMPLE_DURATION) + SI_FILT_TRANS_LENGTH
 
-        # Compute the sinc interpolated version of the live call esr
+        # Compute the sinc interpolated version of the live call esr for the left channel
+        # only
         sinc_input = live_call_audio[LIVE_CALL_ESR_SAMPLE_START:LIVE_CALL_ESR_SAMPLE_END, 0]
 
         # Generate list of 10 fractional offsets, 0.0, 0.1, ..., 0.8, 0.9
         fract_offsets = [i / 10 for i in range(NUMBER_OF_FRACT_OFFSETS)]
 
+        # Define the directory path where the .WAV files for each detection attempt will be stored
         call_event_dir = Path(dialogue_type.name.lower()) / call_event_type_.name.lower()
 
-        # next_speech_extract_dir = call_event_dir / Path(f"SPEECH_EXTRACT_{extract_index}")
+        # Define the directory path where the next set of 10 .WAV files will for the next
+        # detection attempt
         next_speech_extract_dir = call_event_dir / Path(f"DETECTION_ATTEMPT_{extract_index}")
 
+        # Create the directory
         next_speech_extract_dir.mkdir(parents=True, exist_ok=True)
 
+        # Loop through the list of fractional offsets
         for offset in fract_offsets:
 
-            # Perform fractional sinc interpolation
+            # Perform fractional sinc interpolation of the extracted speech reference
+            # from the live call audio stream
             sinc_output = compute_fract_sinc_ip(sinc_input, offset)
 
             # Remove leading and trailing transient output samples
             sinc_output = sinc_output[ SI_FILT_TRANS_LENGTH : -SI_FILT_TRANS_LENGTH ]
 
-            # Create initial state of filter taps
+            # Create initial state of filter taps for band-limited filtering
             filter_state = np.zeros(NUM_OF_FILT_TAPS_BL - 1, dtype=np.float32)
 
-            # Set input to filter for FIR low-pass filtering
+            # Initialize input for bandlimited filtering
             filter_input = sinc_output
 
-            # Perform antialiasing and down-sampling of live call audio
+            # Perform band-limited filtering of the sinc-interpolated output
             # noinspection PyTypeChecker
             filter_output, filter_state = lfilter(
                 FIR_COEFFS,
@@ -225,7 +230,7 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
             # Transient filter output Removed
             lc_esr_siftr = filter_output[(NUM_OF_FILT_TAPS_BL - 1):]
 
-            # Down Sample to 8KHz
+            # Down Sample
             esr_for_detection = lc_esr_siftr[::DOWN_SAMPLING_RATE]
 
             # Create full filename and filepath to the aew .WAV file
