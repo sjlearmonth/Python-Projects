@@ -12,7 +12,7 @@ import json
 
 #####################################################################
 #
-#  This program reads the full stereo 48Khz sampled NumPy float32
+#  This program reads the full stereo 48kHz sampled NumPy float32
 #  .WAV file recording of the live Make Me A Winner competition line
 #  for free telephone entries, extracts out three portions of the
 #  live call speech audio which the dialler program will use to
@@ -29,14 +29,15 @@ import json
 #   CONFIRMATION_OF_NUMBER
 #   CONFIRMATION_OF_ENTRY
 #
-#  The three speech extracts are sinc-interpolated between consecutive
-#  samples of the 48KHz live call audio to generate 10 versions of the
-#  sampled extract at regularly-spaced inter-sample points in the original
-#  48KHz sampled live call audio.
+#  The three speech extracts are then filtered using fractional offset
+#  sinc-interpolation the 48kHz live call audio to generate 10 versions of each
+#  speech extract to mitigate where sampling of the live call audio takes place
+#  at a sampling rate of 48kHz.
 #
-#  The extracts are then band-limited filtered using a low-pass linear-phase
-#  response FIR filter with a cut-off frequency of 3.4Khz before being
-#  down-sampled to 8KHz and saved as .WAV files in three separate directories.
+#  The filtered extracts are then filtered again using a 3.4kHz band-limited
+#  linear-phase FIR filter to avoid antialiasing when later down-sampling to
+#  8kHz and saved as .WAV files in three separate directories, one for each
+#  detection attempt.
 #
 #####################################################################
 
@@ -305,7 +306,7 @@ else:
 
 # noinspection DuplicatedCode
 CON_IS_ON = True
-# CON_IS_ON = not CON_IS_ON
+CON_IS_ON = not CON_IS_ON
 
 if CON_IS_ON or ALL_ARE_ON:
 
@@ -333,7 +334,7 @@ else:
 
 # noinspection DuplicatedCode
 COE_IS_ON = True
-# COE_IS_ON = not COE_IS_ON
+COE_IS_ON = not COE_IS_ON
 
 if COE_IS_ON or ALL_ARE_ON:
 
