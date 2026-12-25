@@ -65,18 +65,18 @@ def compute_fract_sinc_ip(audio_in_, frct_shft_):
     :return: audio_out_
     """
 
-    NUM_OF_FILTER_TAPS_ = 33
+    NUM_OF_FILT_TAPS_BL_ = 33
 
-    delay = (NUM_OF_FILTER_TAPS_ - 1) // 2
+    delay = (NUM_OF_FILT_TAPS_BL_ - 1) // 2
 
     # Symmetric filter positions
-    n = np.arange(NUM_OF_FILTER_TAPS_) - delay
+    n = np.arange(NUM_OF_FILT_TAPS_BL_) - delay
 
     # Fractional advance: y[k] ≈ x[k + fractional_offset]
     h = np.sinc(n + frct_shft_)
 
     # Apply Hamming window
-    h *= np.hamming(NUM_OF_FILTER_TAPS_)
+    h *= np.hamming(NUM_OF_FILT_TAPS_BL_)
 
     # Normalize DC gain
     h /= np.sum(h)
@@ -96,10 +96,11 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
     detectable call events;
 
     1. Start of Dialogue
-    2. Conformation of Number
+    2. Confirmation of Number
     3. Confirmation of Entry
 
-    It saves extracted speech references as band-limited and down-sampled mono .WAV files.
+    It saves extracted speech references as sinc-interpolated, band-limited and 
+    down-sampled mono .WAV files.
 
     :param dialogue_type_:
     :param call_event_type_:
@@ -114,28 +115,31 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
     # for detection
     DET_ESR_SAMPLE_RATE = 8_000
 
-    # Define the full pathname to the .WAV file where the recorded
-    # live call audio samples is located
+    # Define the full pathname to the set fo 10 .WAV files for each 
+    # detection attempt
     LIVE_CALL_AUDIO_DIR = Path(f"../full_dialogues") / Path(dialogue_type_.name)
 
-    # Define the down-sampling rate
+    # Define the down-sampling rate of the Extracted Speech reference used for detection
     DOWN_SAMPLING_RATE = int(LIVE_CALL_SAMPLE_RATE / DET_ESR_SAMPLE_RATE)
 
-    # The number of stereo live call audio samples passed in each callback
+    # Define the number of audio samples in a live call audio block 
+    # passed in each audio callback
     LIVE_CALL_BLOCK_SIZE = 2_400
 
     # Define the number of blocks per second in the live call audio stream
     LIVE_CALL_BLOCKS_PER_SEC = int(LIVE_CALL_SAMPLE_RATE / LIVE_CALL_BLOCK_SIZE)
 
     # Define the number of filter taps for sinc interpolation
-    NUM_OF_SI_FILTER_TAPS = 33
+    NUM_OF_FILT_TAPS_SI = 33
 
     # Define the transient length after Sinc Interpolation
-    SI_FILT_TRANS_LENGTH = int( NUM_OF_SI_FILTER_TAPS // 2 )
+    SI_FILT_TRANS_LENGTH = int( NUM_OF_FILT_TAPS_SI // 2 )
 
-    # Define constants for the low-pass linear-phase response
-    # bandlimited FIR filtering
-    NUM_OF_FILTER_TAPS = 127; CUTOFF_FREQ = 3_600
+    # Define the number of band-limiting filter taps
+    NUM_OF_FILT_TAPS_BL = 127
+    
+    # Define the cutoff frequency for the band-limiting filter
+    CUTOFF_FREQ_BL = 3_600
 
     # Define the filename of the recorded live call stereo audio .WAV file
     LIVE_CALL_AUDIO_FILENAME = f"{dialogue_type_.name}_TRIM.wav"
@@ -148,8 +152,8 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
 
     # Generate FIR linear-phase low-pass filter co-efficients
     FIR_COEFFS = firwin(
-        NUM_OF_FILTER_TAPS,
-        CUTOFF_FREQ,
+        NUM_OF_FILT_TAPS_BL,
+        CUTOFF_FREQ_BL,
         fs=LIVE_CALL_SAMPLE_RATE
     ).astype(np.float32)
 
@@ -202,7 +206,7 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
             sinc_output = sinc_output[ SI_FILT_TRANS_LENGTH : -SI_FILT_TRANS_LENGTH ]
 
             # Create initial state of filter taps
-            filter_state = np.zeros(NUM_OF_FILTER_TAPS - 1, dtype=np.float32)
+            filter_state = np.zeros(NUM_OF_FILT_TAPS_BL - 1, dtype=np.float32)
 
             # Set input to filter for FIR low-pass filtering
             filter_input = sinc_output
@@ -219,7 +223,7 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
 
             # Get the Live Call Extracted Speech Reference after Sinc-Interpolation, Filtering and
             # Transient filter output Removed
-            lc_esr_siftr = filter_output[(NUM_OF_FILTER_TAPS - 1):]
+            lc_esr_siftr = filter_output[(NUM_OF_FILT_TAPS_BL - 1):]
 
             # Down Sample to 8KHz
             esr_for_detection = lc_esr_siftr[::DOWN_SAMPLING_RATE]
