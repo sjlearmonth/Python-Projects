@@ -265,16 +265,16 @@ if SOD_IS_ON or ALL_ARE_ON:
     # Create the detectable call event type
     call_event_type = CallEventType.START_OF_DIALOGUE
 
-    # Create the time from the start of audio in the live call at
-    # which all detection attempts have to end.
-    END_OF_DET_ATTS = 0.0
+    # Define the time from the start of audio in the live call
+    # at which all detection attempts have to end.
+    END_OF_DET_ATTS = 7.300
 
     # Create a dictionary to hold the start and duration times of the three
     # speech extracts to be used in making up to three detection attempts to detect
     # the call event Start of Dialogue in the dialogue type: Free Entries Remaining
-    EXTRACT_0 = {"start": 1.439847, "duration": 0.250}
-    EXTRACT_1 = {"start": 3.686723, "duration": 0.250}
-    EXTRACT_2 = {"start": 6.384152, "duration": 0.250}
+    EXTRACT_0 = {"start": 0.500, "duration": 0.250}
+    EXTRACT_1 = {"start": 4.780, "duration": 0.250}
+    EXTRACT_2 = {"start": 7.000, "duration": 0.250}
 
     # Create the list of speech extract reference dictionaries
     speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DET_ATTS]
@@ -289,9 +289,9 @@ if SOD_IS_ON or ALL_ARE_ON:
     # Create a dictionary to hold the start and duration times of the three
     # speech extracts to be used in making up to three detection attempts to detect
     # the call event Start of Dialogue in the dialogue type: Max Entries Reached
-    EXTRACT_0 = {"start": 1.439847, "duration": 0.250}
-    EXTRACT_1 = {"start": 3.686723, "duration": 0.250}
-    EXTRACT_2 = {"start": 6.384152, "duration": 0.250}
+    EXTRACT_0 = {"start": 0.550, "duration": 0.250}
+    EXTRACT_1 = {"start": 3.690, "duration": 0.250}
+    EXTRACT_2 = {"start": 6.400, "duration": 0.250}
 
     # Create the list of speech extract reference dictionaries
     speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DET_ATTS]
