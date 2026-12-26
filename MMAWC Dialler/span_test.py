@@ -5,8 +5,10 @@ from matplotlib.widgets import SpanSelector
 import matplotlib
 matplotlib.use("MacOSX")
 
-fer_sample_rate, fer_audio = wavfile.read("../full_dialogues/free_entries_remaining/FREE_ENTRIES_REMAINING_TRIM.wav")
-mer_sample_rate, mer_audio = wavfile.read("../full_dialogues/max_entries_reached/MAX_ENTRIES_REACHED_TRIM.wav")
+fer_sample_rate, fer_audio = wavfile.read(
+    "Master/resources/full_dialogues/free_entries_remaining/FREE_ENTRIES_REMAINING_TRIM.wav")
+mer_sample_rate, mer_audio = wavfile.read(
+    "Master/resources/full_dialogues/max_entries_reached/MAX_ENTRIES_REACHED_TRIM.wav")
 mer_audio = mer_audio[:, 0]
 fer_audio = fer_audio[:len(mer_audio), 0]
 

@@ -1,6 +1,7 @@
 import sys
 from wsgiref.simple_server import server_version
 
+from matplotlib.pyplot import vlines
 from scipy.io.wavfile import read, write
 sys.path.append("/")
 import numpy as np
@@ -44,8 +45,8 @@ import json
 class DialogueType(Enum):
 
     UNSPECIFIED = 0
-    FER = 1
-    MER = 2
+    FREE_ENTRIES_REMAINING = 1
+    MAX_ENTRIES_REACHED = 2
 
 class CallEventType(Enum):
 
@@ -108,6 +109,28 @@ def extract_speech(dialogue_type_: DialogueType,
     :return: None
     """
 
+    def update_json_file(filename_, block_count_, call_event_type_):
+
+        if filename_.exists():
+
+            with filename_.open("r", encoding="utf-8") as file:
+
+                data = json.load(file)
+
+        else:
+
+            data = {}
+
+        # Add or update the dictionary entry
+        data[call_event_type_.name] = block_count_
+
+        # Save the dictionary to the JSON file
+        with filename_.open("w", encoding="utf-8") as file:
+
+            json.dump(data, file, indent=4)
+
+        return
+
     # Define the sampling rate used when recording the live call audio stream
     LIVE_CALL_SAMPLE_RATE = 48_000
 
@@ -165,8 +188,6 @@ def extract_speech(dialogue_type_: DialogueType,
 
     # Define the number of Extracted Speech References to be created
     NUMBER_OF_EXTRACTS = len(speech_extracts_info_) - 1
-
-    global json_data
 
     # Loop through list of extracts to be created
     for extract_index, extract in enumerate(speech_extracts_info_[:NUMBER_OF_EXTRACTS]):
@@ -240,17 +261,15 @@ def extract_speech(dialogue_type_: DialogueType,
             write(ESR_FULL_PATH_TO_FILE, DET_ESR_SAMPLE_RATE, esr_for_detection)
 
     # Construct JSON object from end of detection attempts block count
-    json_data = { "EODA_BLOCK_COUNT" : int( speech_extracts_info_[-1] * LIVE_CALL_BLOCKS_PER_SEC ) }
+    eoda_block_count = int( speech_extracts_info_[-1] * LIVE_CALL_BLOCKS_PER_SEC )
+
+    # Update the JSON file
+    update_json_file(Path("eoda_block_counts.json"), eoda_block_count, call_event_type_)
 
     return
 
 ALL_ARE_ON = True
-ALL_ARE_ON = not ALL_ARE_ON
-
-# Create filename of the JSON file
-eoda_block_count_fname = "eoda_block_count.json"
-
-json_data = {}
+# ALL_ARE_ON = not ALL_ARE_ON
 
 #######################################################################
 # Detectable Call Event - Start of Dialogue
@@ -280,10 +299,10 @@ if SOD_IS_ON or ALL_ARE_ON:
     speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DET_ATTS]
 
     # Set dialogue type to Free Entries Remaining
-    dialogue_type = DialogueType.FER
+    dialogue_type = DialogueType.FREE_ENTRIES_REMAINING
 
-    # Generate extracted speech reference samples for detection of the
-    # dialogue type: Free Entries Remaining
+    # Generate extracted speech reference samples for detection of the call
+    # event type: Start of Dialogue in the Dialogue Type: Free Entries Remaining.
     extract_speech( dialogue_type, call_event_type, speech_extracts_info)
 
     # Create a dictionary to hold the start and duration times of the three
@@ -297,10 +316,10 @@ if SOD_IS_ON or ALL_ARE_ON:
     speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DET_ATTS]
 
     # Set dialogue type to Max Entries Reached
-    dialogue_type = DialogueType.MER
+    dialogue_type = DialogueType.MAX_ENTRIES_REACHED
 
-    # Generate extracted speech reference samples for detection of the
-    # dialogue type: Max Entries Reached
+    # Generate extracted speech reference samples for detection of the call
+    # event type: Start of Dialogue in the Dialogue Type: Max Entries Reached.
     extract_speech(dialogue_type, call_event_type, speech_extracts_info)
 
 else:
@@ -313,22 +332,33 @@ else:
 
 # noinspection DuplicatedCode
 CON_IS_ON = True
-CON_IS_ON = not CON_IS_ON
+# CON_IS_ON = not CON_IS_ON
 
 if CON_IS_ON or ALL_ARE_ON:
 
-    # Create a dictionary to hold the start times and duration times of the three speech extracts
-    EXTRACT_0 = {"start" : 37.982, "duration" : 0.250 }
-    EXTRACT_1 = {"start" : 38.646, "duration" : 0.250}
-    EXTRACT_2 = {"start" : 39.336, "duration" : 0.250}
-    END_OF_DETECTION = (EXTRACT_2["start"] * 2.0 - EXTRACT_1["start"] + EXTRACT_2["duration"])
-
-    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DETECTION]
-
-    dialogue_type = DialogueType.FER_ONLY
-
+    # Create the detectable call event type
     call_event_type = CallEventType.CONFIRMATION_OF_NUMBER
 
+    # Define the time from the start of audio in the live call
+    # at which all detection attempts have to end.
+    END_OF_DET_ATTS = 41.130
+
+    # Create a dictionary to hold the start and duration times of the three
+    # speech extracts to be used in making up to three detection attempts to detect
+    # the call event Confirmation of Entry in the dialogue type: Free Entries Remaining
+    EXTRACT_0 = {"start" : 37.890, "duration" : 0.250}
+    EXTRACT_1 = {"start" : 38.590, "duration" : 0.250}
+    EXTRACT_2 = {"start" : 40.110, "duration" : 0.250}
+
+    # Create the list of speech extract reference dictionaries
+    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DET_ATTS]
+
+    # Set dialogue type to Free Entries Remaining
+    dialogue_type = DialogueType.FREE_ENTRIES_REMAINING
+
+    # Generate extracted speech reference samples for detection of the
+    # call event type: Confirmation of Number in the dialogue type:
+    # Free Entries Remaining.
     extract_speech(dialogue_type, call_event_type, speech_extracts_info)
 
 else:
@@ -341,29 +371,33 @@ else:
 
 # noinspection DuplicatedCode
 COE_IS_ON = True
-COE_IS_ON = not COE_IS_ON
+# COE_IS_ON = not COE_IS_ON
 
 if COE_IS_ON or ALL_ARE_ON:
 
-    # Create a dictionary to hold the start times and duration times of the three speech extracts
-    EXTRACT_0 = {"start" : 53.266, "duration" : 0.250 }
-    EXTRACT_1 = {"start" : 54.465, "duration" : 0.250}
-    EXTRACT_2 = {"start" : 55.261, "duration" : 0.250}
-    END_OF_DETECTION = (EXTRACT_2["start"] * 2.0 - EXTRACT_1["start"] + EXTRACT_2["duration"])
-
-    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DETECTION]
-
-    dialogue_type = DialogueType.FER_ONLY
-
+    # Create the detectable call event type
     call_event_type = CallEventType.CONFIRMATION_OF_ENTRY
 
+    # Define the time from the start of audio in the live call
+    # at which all detection attempts have to end.
+    END_OF_DET_ATTS = 47.620
+
+    # Create a dictionary to hold the start times and duration times of the three speech extracts
+    EXTRACT_0 = {"start" : 43.680, "duration" : 0.250 }
+    EXTRACT_1 = {"start" : 45.170, "duration" : 0.250}
+    EXTRACT_2 = {"start" : 47.000, "duration" : 0.250}
+
+    # Create the list of speech extract reference dictionaries
+    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DET_ATTS]
+
+    # Set dialogue type to Free Entries Remaining
+    dialogue_type = DialogueType.FREE_ENTRIES_REMAINING
+
+    # Generate extracted speech reference samples for detection of the
+    # call event type: Confirmation of Entry in the dialogue type:
+    # Max Entries Reached.
     extract_speech(dialogue_type, call_event_type, speech_extracts_info)
 
 else:
 
     pass
-
-# Save the end of detection block counts to the JSON file
-with open(eoda_block_count_fname, "w") as file:
-
-    json.dump(json_data, file, indent=4)
