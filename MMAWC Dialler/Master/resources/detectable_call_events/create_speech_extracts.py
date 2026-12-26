@@ -239,13 +239,8 @@ def extract_speech(dialogue_type_: DialogueType,
             # Save the Extracted Speech Reference used for detection to .WAV file
             write(ESR_FULL_PATH_TO_FILE, DET_ESR_SAMPLE_RATE, esr_for_detection)
 
-            # Compute the end of detection attempts block count
-            DET_ATTEMPT_2_START = speech_extracts_info_[2]['start']
-            END_OF_DET_ATTEMPTS = speech_extracts_info_[3]
-            ESR_DURATION = speech_extracts_info_[0]["duration"]
-
-            # Construct JSON object from end of detection attempts block count
-            json_data = { "EODA_BLOCK_COUNT" : int( ( DET_ATTEMPT_2_START + ESR_DURATION + END_OF_DET_ATTEMPTS) / 2 * LIVE_CALL_BLOCKS_PER_SEC )}
+    # Construct JSON object from end of detection attempts block count
+    json_data = { "EODA_BLOCK_COUNT" : int( speech_extracts_info_[-1] * LIVE_CALL_BLOCKS_PER_SEC ) }
 
     return
 
@@ -270,16 +265,19 @@ if SOD_IS_ON or ALL_ARE_ON:
     # Create the detectable call event type
     call_event_type = CallEventType.START_OF_DIALOGUE
 
+    # Create the time from the start of audio in the live call at
+    # which all detection attempts have to end.
+    END_OF_DET_ATTS = 0.0
+
     # Create a dictionary to hold the start and duration times of the three
     # speech extracts to be used in making up to three detection attempts to detect
     # the call event Start of Dialogue in the dialogue type: Free Entries Remaining
     EXTRACT_0 = {"start": 1.439847, "duration": 0.250}
     EXTRACT_1 = {"start": 3.686723, "duration": 0.250}
     EXTRACT_2 = {"start": 6.384152, "duration": 0.250}
-    END_OF_DETECTION = 0.0
 
     # Create the list of speech extract reference dictionaries
-    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DETECTION]
+    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DET_ATTS]
 
     # Set dialogue type to Free Entries Remaining
     dialogue_type = DialogueType.FER
@@ -296,7 +294,7 @@ if SOD_IS_ON or ALL_ARE_ON:
     EXTRACT_2 = {"start": 6.384152, "duration": 0.250}
 
     # Create the list of speech extract reference dictionaries
-    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DETECTION]
+    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DET_ATTS]
 
     # Set dialogue type to Max Entries Reached
     dialogue_type = DialogueType.MER
