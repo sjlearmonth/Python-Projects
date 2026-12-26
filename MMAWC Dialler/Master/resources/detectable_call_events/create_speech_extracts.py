@@ -44,8 +44,8 @@ import json
 class DialogueType(Enum):
 
     UNSPECIFIED = 0
-    FER_OR_MER = 1
-    FER_ONLY = 2
+    FER = 1
+    MER = 2
 
 class CallEventType(Enum):
 
@@ -57,53 +57,49 @@ class CallEventType(Enum):
 PRINT_DEBUG_ON = True
 PRINT_DEBUG_ON = not PRINT_DEBUG_ON
 
-def compute_fract_sinc_ip(audio_in_, frct_shft_):
+def compute_fract_off_sinc_intpol(audio_in_, frct_shft_):
     """
-    Compute fractional offset sinc interpolation of
-    the NumPy 1D array of audio samples at a given fractional offset.
+    Compute the fractional sinc interpolation of
+    the input NumPy 1D array of audio samples.
 
     :param audio_in_:
     :param frct_shft_:
     :return: audio_out_
     """
 
-    # Define the number of filter taps for  filtering
-    NUMBER_OF_FILTER_TAPS = 33
+    NUM_OF_FILTER_TAPS = 33
 
-    # Define the delay
-    delay = NUMBER_OF_FILTER_TAPS // 2
+    delay = NUM_OF_FILTER_TAPS // 2
 
     # Symmetric filter positions
-    n = np.arange(NUMBER_OF_FILTER_TAPS) - delay
+    n = np.arange(NUM_OF_FILTER_TAPS) - delay
 
-    # Fractional advance: y[k] ≈ x[k + fractional_offset]
+    # Fractional sample advance
     h = np.sinc(n + frct_shft_)
 
     # Apply Hamming window
-    h *= np.hamming(NUMBER_OF_FILTER_TAPS)
+    h *= np.hamming(NUM_OF_FILTER_TAPS)
 
     # Normalize DC gain
     h /= np.sum(h)
 
-    # Convolve input with interpolation filter
-    filtered = fftconvolve(audio_in_, h, mode="full")
-
-    # Remove integer filter delay
-    audio_out_ = filtered[delay:delay + len(audio_in_)]
+    # Return only fully supported output samples
+    audio_out_ = fftconvolve(audio_in_, h, mode="valid")
 
     return audio_out_.astype(np.float32)
 
-def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType,
+def extract_speech(dialogue_type_: DialogueType,
+                   call_event_type_: CallEventType,
                    speech_extracts_info_: list):
     """
-    This function creates 3 sets of 10 extracted speech references for each of the three
-    detectable call events;
+    This function creates 3 sets of 10 extracted speech reference samples for
+    each of the three detectable call events;
 
     1. Start of Dialogue
     2. Confirmation of Number
     3. Confirmation of Entry
 
-    It saves extracted speech references as sinc-interpolated, band-limited and 
+    It saves extracted speech reference samples as sinc-interpolated, band-limited and
     down-sampled mono .WAV files.
 
     :param dialogue_type_:
@@ -170,6 +166,8 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
     # Define the number of Extracted Speech References to be created
     NUMBER_OF_EXTRACTS = len(speech_extracts_info_) - 1
 
+    global json_data
+
     # Loop through list of extracts to be created
     for extract_index, extract in enumerate(speech_extracts_info_[:NUMBER_OF_EXTRACTS]):
 
@@ -209,10 +207,7 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
 
             # Perform fractional sinc interpolation of the extracted speech reference
             # from the live call audio stream
-            sinc_output = compute_fract_sinc_ip(sinc_input, offset)
-
-            # Remove leading and trailing transient output samples
-            sinc_output = sinc_output[ SI_FILT_TRANS_LENGTH : -SI_FILT_TRANS_LENGTH ]
+            sinc_output = compute_fract_off_sinc_intpol(sinc_input, offset)
 
             # Create initial state of filter taps for band-limited filtering
             filter_state = np.zeros(NUM_OF_FILT_TAPS_BL - 1, dtype=np.float32)
@@ -252,26 +247,15 @@ def extract_speech(dialogue_type_: DialogueType, call_event_type_: CallEventType
             # Construct JSON object from end of detection attempts block count
             json_data = { "EODA_BLOCK_COUNT" : int( ( DET_ATTEMPT_2_START + ESR_DURATION + END_OF_DET_ATTEMPTS) / 2 * LIVE_CALL_BLOCKS_PER_SEC )}
 
-            abbreviation = "".join(
-                word[0] for word in call_event_type.name.split("_")
-            ).lower()
-
-            # Create filename of the JSON file
-            eoda_block_count_fname = f"{abbreviation}_eoda_block_count.json"
-
-            # Save the sod esr detection block limits to the JSON file
-            with open(eoda_block_count_fname, "w") as file:
-
-                json.dump(json_data, file, indent=4)
-
-        else:
-
-            pass
-
     return
 
 ALL_ARE_ON = True
-# ALL_ARE_ON = not ALL_ARE_ON
+ALL_ARE_ON = not ALL_ARE_ON
+
+# Create filename of the JSON file
+eoda_block_count_fname = "eoda_block_count.json"
+
+json_data = {}
 
 #######################################################################
 # Detectable Call Event - Start of Dialogue
@@ -283,20 +267,42 @@ SOD_IS_ON = True
 
 if SOD_IS_ON or ALL_ARE_ON:
 
+    # Create the detectable call event type
+    call_event_type = CallEventType.START_OF_DIALOGUE
+
     # Create a dictionary to hold the start and duration times of the three
-    # speech extracts for the detectable call event Start of Dialogue for
-    # both dialogue types.
+    # speech extracts to be used in making up to three detection attempts to detect
+    # the call event Start of Dialogue in the dialogue type: Free Entries Remaining
     EXTRACT_0 = {"start": 1.439847, "duration": 0.250}
     EXTRACT_1 = {"start": 3.686723, "duration": 0.250}
     EXTRACT_2 = {"start": 6.384152, "duration": 0.250}
-    END_OF_DETECTION = (EXTRACT_2["start"] * 2.0 - EXTRACT_1["start"] + EXTRACT_2["duration"])
+    END_OF_DETECTION = 0.0
 
+    # Create the list of speech extract reference dictionaries
     speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DETECTION]
 
-    dialogue_type = DialogueType.FER_OR_MER
+    # Set dialogue type to Free Entries Remaining
+    dialogue_type = DialogueType.FER
 
-    call_event_type = CallEventType.START_OF_DIALOGUE
+    # Generate extracted speech reference samples for detection of the
+    # dialogue type: Free Entries Remaining
+    extract_speech( dialogue_type, call_event_type, speech_extracts_info)
 
+    # Create a dictionary to hold the start and duration times of the three
+    # speech extracts to be used in making up to three detection attempts to detect
+    # the call event Start of Dialogue in the dialogue type: Max Entries Reached
+    EXTRACT_0 = {"start": 1.439847, "duration": 0.250}
+    EXTRACT_1 = {"start": 3.686723, "duration": 0.250}
+    EXTRACT_2 = {"start": 6.384152, "duration": 0.250}
+
+    # Create the list of speech extract reference dictionaries
+    speech_extracts_info = [EXTRACT_0, EXTRACT_1, EXTRACT_2, END_OF_DETECTION]
+
+    # Set dialogue type to Max Entries Reached
+    dialogue_type = DialogueType.MER
+
+    # Generate extracted speech reference samples for detection of the
+    # dialogue type: Max Entries Reached
     extract_speech(dialogue_type, call_event_type, speech_extracts_info)
 
 else:
@@ -358,3 +364,8 @@ if COE_IS_ON or ALL_ARE_ON:
 else:
 
     pass
+
+# Save the end of detection block counts to the JSON file
+with open(eoda_block_count_fname, "w") as file:
+
+    json.dump(json_data, file, indent=4)

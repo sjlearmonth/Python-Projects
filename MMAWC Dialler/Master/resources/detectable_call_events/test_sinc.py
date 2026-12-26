@@ -2,7 +2,7 @@ import numpy as np
 from scipy.signal import fftconvolve
 import matplotlib.pyplot as plt
 
-def compute_fract_sinc_ip(audio_in_, frct_shft_):
+def compute_fract_off_sinc_intpol(audio_in_, frct_shft_):
     """
     Compute the fractional sinc interpolation of
     the input NumPy 1d array of audio samples.
@@ -11,27 +11,28 @@ def compute_fract_sinc_ip(audio_in_, frct_shft_):
     :return: audio_out_
     """
 
-    NUM_OF_FILTER_TAPS_ = 33
+    NUM_OF_FILTER_TAPS = 33
 
-    delay = (NUM_OF_FILTER_TAPS_ - 1) // 2
+    delay = NUM_OF_FILTER_TAPS // 2
 
     # Symmetric filter positions
-    n = np.arange(NUM_OF_FILTER_TAPS_) - delay
+    n = np.arange(NUM_OF_FILTER_TAPS) - delay
 
-    # Fractional advance: y[k] ≈ x[k + fractional_offset]
+    # Fractional sample advance
     h = np.sinc(n + frct_shft_)
 
     # Apply Hamming window
-    h *= np.hamming(NUM_OF_FILTER_TAPS_)
+    h *= np.hamming(NUM_OF_FILTER_TAPS)
 
     # Normalize DC gain
     h /= np.sum(h)
 
-    # Convolve input with interpolation filter
-    filtered = fftconvolve(audio_in_, h, mode="full")
-
-    # Remove integer filter delay
-    audio_out_ = filtered[delay:delay + len(audio_in_)]
+    # Return only fully supported output samples
+    audio_out_ = fftconvolve(
+        audio_in_,
+        h,
+        mode="valid"
+    )
 
     return audio_out_.astype(np.float32)
 
@@ -45,17 +46,17 @@ samples_5 = np.arange(NUMBER_OF_CYCLES * SAMPLES_PER_CYCLE) + 0.5
 
 test_audio_in = np.sin(2 * np.pi * samples / SAMPLES_PER_CYCLE)
 
-print(test_audio_in.shape)
+# print(test_audio_in.shape)
 
 prev_audio_in = np.sin(2 * np.pi * np.arange(-16, 0) / SAMPLES_PER_CYCLE)
 
-print(prev_audio_in.shape)
+# print(prev_audio_in.shape)
 
 next_audio_in = np.sin(2 * np.pi * np.arange(NUMBER_OF_CYCLES * SAMPLES_PER_CYCLE + 16) /
                        SAMPLES_PER_CYCLE)
 next_audio_in = next_audio_in[-16:]
 
-print(next_audio_in.shape)
+# print(next_audio_in.shape)
 
 ext_test_audio_in = np.concatenate((
     prev_audio_in,
@@ -63,9 +64,9 @@ ext_test_audio_in = np.concatenate((
     next_audio_in
 ))
 
-print(ext_test_audio_in.shape)
+# print(ext_test_audio_in.shape)
 
-test_audio_out = compute_fract_sinc_ip(ext_test_audio_in, 0.5)
+test_audio_out = compute_fract_off_sinc_intpol(ext_test_audio_in, 0.5)
 
 # test_audio_out = test_audio_out[16:-16]
 
