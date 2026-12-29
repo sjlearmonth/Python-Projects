@@ -77,7 +77,8 @@ class CompetitionDialler:
     # Create a class attribute Path object identifying the file path
     # location of the JSON file holding the end of detection attempts block counts for
     # each of the three call event types.
-    EODA_BLOCK_COUNTS_JSON_FILE = Path("../Master/resources/detectable_call_events/eoda_block_counts.json")
+    EODA_BLOCK_COUNTS_DIR = Path("../Master/resources/detectable_call_events/eoda_block_counts"
+                                 ".json")
 
     # Create a class attribute to hold the live call block size
     LIVE_CALL_BLOCK_SIZE = 2_400
@@ -118,8 +119,6 @@ class CompetitionDialler:
     LIVE_CALL_AUDIO_THRESHOLD = np.float32(0.001)
 
     SKIP_STEP = 40
-
-    SOD_ESR_DET_BLOCK_MARGIN = 30
 
     def __init__(self) -> None:
 
@@ -175,30 +174,11 @@ class CompetitionDialler:
         #
         # Start of Dialogue (sod).
         #
-        self.fer_sod_esr_det_info = self.fetch_extracts(self.FER_SOD_ESR_DIR, self.SOD_ESR_DET_BL_JSON_FILE)
+        self.fer_sod_esr_det = self.fetch_extracts(self.FER_SOD_DIR)
 
-        # Define dictionary of Extracted Speech Reference arrays for the
-        # dialogue type: Free Entries Remaining (fer) and call event type
-        # Confirmation of Number (con)
-        self.fer_con_esr_det_info = self.fetch_extracts(self.FER_CON_ESR_DIR, self.CON_ESR_DET_BL_JSON_FILE)
+        self.mer_sod_esr_det = self.fetch_extracts(self.MER_SOD_DIR)
 
-        # Define dictionary of Extracted Speech Reference arrays for the
-        # dialogue type: Free Entries Remaining (fer) and call event type
-        # Confirmation of Entry (coE)
-        self.fer_coe_esr_det_info = self.fetch_extracts(self.FER_COE_ESR_DIR,
-                                                        self.COE_ESR_DET_BL_JSON_FILE)
-
-        ################################################################
-        # MAX_ENTRIES_REACHED - MER and START_OF_DETECTION - SOD
-        ################################################################
-        # As for FER above but dialogue type: Max Entries Reached (mer)
-        # and call event detection type, Start of Dialogue (sod).
-        self.mer_sod_esr_det_info = self.fetch_extracts(self.MER_SOD_ESR_DIR, self.SOD_ESR_DET_BL_JSON_FILE)
-
-        # Create an instance attribute to hold the length of the extracted speech
-        # reference (esr)
-        self.issi_esr_length = len(self.fer_sod_esr_det_info["DETECTION_ATTEMPT_0"]["issi_esr_audio_arrays"][0])
-
+        self.eoda_block_counts = self.fetch_eoda_block_counts(self.EODA_BLOCK_COUNTS_DIR)
 
         self.initial_blocks_loaded = False
 
@@ -658,44 +638,37 @@ class CompetitionDialler:
         return esr_detection_status
 
     @staticmethod
-    def fetch_extracts(parent_dir: Path, json_file: Path):
+    def fetch_extracts(parent_dir: Path):
         """
         This instance method creates a Python dictionary called
-        extracts with three keys and three values.
+        extracts following structure;
 
-        Each key corresponds to one of the three detection attempts
-        used to detect a call event detection type during the live call.
+        DETECTION_ATTEMPT_0 : [ SPEECH_EXTRACT_0_0, SPEECH_EXTRACT_0_1, ...,
+                                SPEECH_EXTRACT_0_8, SPEECH_EXTRACT_0_9]
+        DETECTION_ATTEMPT_1 : [ SPEECH_EXTRACT_1_0, SPEECH_EXTRACT_1_1, ...,
+                                SPEECH_EXTRACT_1_8, SPEECH_EXTRACT_1_9]
+        DETECTION_ATTEMPT_2 : [ SPEECH_EXTRACT_2_0, SPEECH_EXTRACT_2_1, ...,
+                                SPEECH_EXTRACT_2_8, SPEECH_EXTRACT_2_9]
 
-        Each value is another Python dictionary with two keys. One
-        key is used to refer to a Python list of 10 items, where
-        each item is a NumPy 1D array of inter-sample sinc-interpolated
-        extracted speech reference audio samples. The other key is an
-        integer equal to the detection block limit for the above call
-        event detection type.
+        DETECTION_ATTEMPT_0 is the earliest attempt to detect a call event in the
+        live call audio stream, DETECTION_ATTEMPT_1 is the next attempt and
+        DETECTION_ATTEMPT_2 is the final attempt before the free telephone entry
+        attempt is abandoned.
 
-        The parameter parent_dir is a Path object identifying the
-        file path location to the .WAV files containing the
-        inter-sample sinc-interpolated extracted speech reference
-        audio samples for a specific call event detection type.
+        SPEECH_EXTRACT_0_0 is the NumPy 1D array of extracted speech reference audio samples for
+        the first detection attempt with sinc-interpolated fractional-offset of 0.
 
-        The parameter json_file is a Path object identifying the
-        file path location of the JSON file containing the three
-        block limit values for each of the three detection attempts
-        for the call event detection type.
+        Similarly, SPEECH_EXTRACT_k_l, is the NumPy 1D array of extracted speech
+        reference audio samples for detection attempt k, where k is an integer {0, 1, 2} with
+        sinc-interpolated fractional-offset l, where l is a value {0.0, 0.1, 0.2, 0.3, 0.4,
+        0.5, 0.6, 0.7, 0.8, 0.9}
 
         :param parent_dir:
-        :param json_file:
         :return: extracts
         """
 
         # Create a local Python dictionary
         extracts = {}
-
-        # Open the JSON file containing detection block limits
-        with open(json_file, "r") as file:
-
-            # Read the JSON file
-            json_data = json.load(file)
 
         # Loop though all .WAV files in the next directory
         for extracts_dir in sorted(parent_dir.iterdir()):
