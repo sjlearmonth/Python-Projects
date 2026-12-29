@@ -254,7 +254,7 @@ def extract_speech(dialogue_type_: DialogueType,
             esr_for_detection = lc_esr_siftr[::DOWN_SAMPLING_RATE]
 
             # Create full filename and filepath to the aew .WAV file
-            ESR_FILENAME = f"SPEECH_EXTRACT_{int(offset * 10)}.wav"
+            ESR_FILENAME = f"SPEECH_EXTRACT_{extract_index}_{int(offset * 10)}.wav"
             ESR_FULL_PATH_TO_FILE = next_speech_extract_dir / ESR_FILENAME
 
             # Save the Extracted Speech Reference used for detection to .WAV file
