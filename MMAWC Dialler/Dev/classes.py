@@ -8,11 +8,26 @@ from numpy.typing import NDArray
 
 print_lock = threading.Lock()
 
-class LiveCallDialogueType(Enum):
+class DialogueType(Enum):
 
     UNDETERMINED = 0
     FREE_ENTRIES_REMAINING = 1
     MAX_ENTRIES_REACHED = 2
+
+class CallEventType(Enum):
+
+    UNDETERMINED = 0
+    START_OF_DIALOGUE = 1
+    CONFIRMATION_OF_NUMBER = 2
+    CONFIRMATION_OF_ENTRY = 3
+
+class CallEventDetectionState(Enum):
+
+    UNDETERMINED = 0
+    UNDETECTED = 1
+    DETECTED = 2
+
+
 
 class LiveCallState(Enum):
 
@@ -21,24 +36,12 @@ class LiveCallState(Enum):
     ACTIVE_DISTORTED = 2
     TERMINATED = 3
 
-class LiveCallEventType(Enum):
-
-    UNDETERMINED = 0
-    START_OF_DIALOGUE = 1
-    CONFIRMATION_OF_NUMBER = 2
-    CONFIRMATION_OF_ENTRY = 3
-
 class LiveCallEntryState(Enum):
     
     PENDING = 0
     ENGAGED = 1
     WAITING = 2
 
-class DetectionState(Enum):
-
-    UNDETERMINED = 0
-    UNDETECTED = 1
-    DETECTED = 2
 
 class CompetitionDialler:
 
@@ -46,58 +49,35 @@ class CompetitionDialler:
     # Class attributes
     ##########################################
 
-    # Create the class attribute to hold the relative file path to the directory
-    # where the .WAV files are located for each of the Extracted Speech Reference
-    # audio extracts for the LiveCallDialogueType: FREE_ENTRIES_REMAINING and the
-    # LiveCallEventType: START_OF_DIALOGUE heard when listening to the start of the
-    # competition call when there are still free telephone entries remaining in
-    # this round of the competition.
-    FER_SOD_ESR_DIR = Path("../Master/resources/call_event_detection/free_entries_remaining/start_of_dialogue")
+    # Create the class attribute Path object identifying relative file path of the directory
+    # where the set of 10 .WAV files of extract speech reference audio samples
+    # are located for each of the 3 detection attempts will be made to detect the
+    # call event type START_OF_DIALOGUE for a dialogue type FREE_ENTRIES_REMAINING.
+    FER_SOD_DIR = Path("../Master/resources/detectable_call_events/free_entries_remaining"
+                         "/start_of_dialogue")
 
-    # Create the class attribute to hold the relative file path to the directory
-    # where the .WAV files are located for each of the Extracted Speech Reference
-    # audio extracts for the LiveCallDialogueType: FREE_ENTRIES_REMAINING and the
-    # LiveCallEventType: CONFIRMATION_OF_NUMBER heard when listening to the part of
-    # the competition call when the caller is invited to confirm that the number
-    # detected is their own number by pressing one on their keypad.
-    FER_CON_ESR_DIR = Path("../Master/resources/call_event_detection/free_entries_remaining/confirmation_of_number")
+    # Create the class attribute Path object identifying relative file path of the directory
+    # where the set of 10 .WAV files of extract speech reference audio samples
+    # are located for each of the 3 detection attempts will be made to detect the
+    # call event type START_OF_DIALOGUE for a dialogue type MAX_ENTRIES_REACHED.
+    MER_SOD_DIR = Path("../Master/resources/detectable_call_events/max_entries_reached/start_of_dialogue")
 
-    # Create the class attribute to hold the relative file path to the directory
-    # where the .WAV files are located for each of the Extracted Speech Reference
-    # audio extracts for the LiveCallDialogueType: FREE_ENTRIES_REMAINING and the
-    # LiveCallEventType: CONFIRMATION_OF_ENTRY heard when listening to the part of
-    # the competition call when the caller is told that their entry in the
-    # competition has been confirmed.
-    FER_COE_ESR_DIR = Path("../Master/resources/call_event_detection/free_entries_remaining/confirmation_of_entry")
+    # Create the class attribute Path object identifying relative file path of the directory
+    # where the set of 10 .WAV files of extract speech reference audio samples
+    # are located for each of the 3 detection attempts will be made to detect the
+    # call event type CONFIRMATION_OF_NUMBER for a dialogue type FREE_ENTRIES_REMAINING.
+    CON_ESR_DIR = Path("../Master/resources/detectable_call_events/free_entries_remaining/confirmation_of_number")
 
-    # Create the class attribute to hold the relative file path to the directory
-    # where the .WAV files are located for each of the Extracted Speech Reference
-    # audio extracts for the LiveCallDialogueType: MAX_ENTRIES_REACHED and the
-    # LiveCallEventType: START_OF_DIALOGUE heard when listening to the start of the
-    # competition call when the caller is informed that they have reached the maximum
-    # number of entries permitted in this round of the competition.
-    MER_SOD_ESR_DIR = Path("../Master/resources/call_event_detection/max_entries_reached/start_of_dialogue")
+    # Create the class Path object identifying relative file path of the directory
+    # where the set of 10 .WAV files of extract speech reference audio samples
+    # are located for each of the 3 detection attempts will be made to detect the
+    # call event type CONFIRMATION_OF_ENTRY for a dialogue type FREE_ENTRIES_REMAINING.
+    COE_ESR_DIR = Path("../Master/resources/detectable_call_events/free_entries_remaining/confirmation_of_entry")
 
     # Create a class attribute Path object identifying the file path
-    # location of the JSON file holding the detection block limit values
-    # for the call detection event type - start of detection.
-    SOD_ESR_DET_BL_JSON_FILE = Path("../Master/resources/call_event_detection/sod_esr_det_block_limits.json")
-
-    # Create a class attribute Path object identifying the file path
-    # location of the JSON file holding the detection block limit values
-    # for the call detection event type - confirmation of number.
-    CON_ESR_DET_BL_JSON_FILE = Path(
-        "../Master/resources/call_event_detection/con_esr_det_block_limits.json")
-
-    # Create a class attribute Path object identifying the file path
-    # location of the JSON file holding the detection block limit values
-    # for the call detection event type - confirmation of number.
-    COE_ESR_DET_BL_JSON_FILE = Path(
-        "../Master/resources/call_event_detection/coe_esr_det_block_limits.json")
-
-    # Create a class attribute to hold the nuber of extracted speech
-    # extracts (esr) for each LiveCallEventType
-    NUM_OF_EXTRACTED_SPEECH_SAMPLES = 3
+    # location of the JSON file holding the end of detection attempts block counts for
+    # each of the three call event types.
+    EODA_BLOCK_COUNTS_JSON_FILE = Path("../Master/resources/detectable_call_events/eoda_block_counts.json")
 
     # Create a class attribute to hold the live call block size
     LIVE_CALL_BLOCK_SIZE = 2_400
@@ -160,9 +140,9 @@ class CompetitionDialler:
 
         self.live_call_audio_block_count = 0
 
-        self.dialogue_identity = LiveCallDialogueType.UNDETERMINED
+        self.dialogue_identity = DialogueType.UNDETERMINED
 
-        self.call_event_identity = LiveCallEventType.START_OF_DIALOGUE
+        self.call_event_identity = CallEventType.START_OF_DIALOGUE
 
         self.live_call_status = LiveCallState.ACTIVE_CLEAR
 
@@ -242,7 +222,7 @@ class CompetitionDialler:
 
         self.esr_detection_buffer_is_sufficient = False
         
-        self.detection_status = DetectionState.UNDETERMINED
+        self.detection_status = CallEventDetectionState.UNDETERMINED
         
         self.speech_extract = ""
 
@@ -300,7 +280,7 @@ class CompetitionDialler:
                         # Get the next detection candidate
                         next_det_buffer = esr_detection_buffer[:self.esr_length].copy()
 
-                        if self.call_event_identity == LiveCallEventType.START_OF_DIALOGUE:
+                        if self.call_event_identity == CallEventType.START_OF_DIALOGUE:
 
 
                             # TEMPORARY commenting-out to make code run
@@ -311,7 +291,7 @@ class CompetitionDialler:
 
                             pass
 
-                        if self.dialogue_identity is LiveCallDialogueType.UNDETERMINED:
+                        if self.dialogue_identity is DialogueType.UNDETERMINED:
 
                             esr_detection_buffer = esr_detection_buffer[1:]
 
@@ -323,8 +303,8 @@ class CompetitionDialler:
 
                                 pass
 
-                        elif self.dialogue_identity is LiveCallDialogueType.FREE_ENTRIES_REMAINING:
-                        # elif self.dialogue_identity is LiveCallDialogueType.MAX_ENTRIES_REACHED:
+                        elif self.dialogue_identity is DialogueType.FREE_ENTRIES_REMAINING:
+                        # elif self.dialogue_identity is DialogueType.MAX_ENTRIES_REACHED:
 
                             self.live_call_status = LiveCallState.TERMINATED
 
@@ -368,7 +348,7 @@ class CompetitionDialler:
         self.subsequent_block_loaded = False
 
         # Determine the number of blocks in each extracted speech reference
-        if self.call_event_identity == LiveCallEventType.START_OF_DIALOGUE:
+        if self.call_event_identity == CallEventType.START_OF_DIALOGUE:
 
             self.blocks_per_esr = self.BLOCKS_PER_ESR
 
@@ -494,13 +474,13 @@ class CompetitionDialler:
         """
 
         # Create a local variable to hold the live call dialogue type
-        dialogue_identity: LiveCallDialogueType = LiveCallDialogueType.UNDETERMINED
+        dialogue_identity: DialogueType = DialogueType.UNDETERMINED
 
         # Create a local variable to hold the live call status
         live_call_status: LiveCallState = LiveCallState.UNDETERMINED
         
         # Create a local variable to hold the detection status
-        detection_status: DetectionState = DetectionState.UNDETERMINED
+        detection_status: CallEventDetectionState = CallEventDetectionState.UNDETERMINED
 
         # Create local array to hold the skipped version of the esr detection array
         skipped_esr_det_array = detection_buffer[::self.SKIP_STEP].copy()
@@ -539,22 +519,22 @@ class CompetitionDialler:
 
                 next_skipped_mer_esr = mer_esr_array[::self.SKIP_STEP].copy()
 
-                while (detection_status is DetectionState.UNDETECTED and
+                while (detection_status is CallEventDetectionState.UNDETECTED and
                        len(skipped_esr_det_array) > self.esr_length - 1):
 
                     detection_status = self.attempt_single_detection(next_skipped_fer_esr, skipped_esr_det_array)
 
-                    if detection_status is DetectionState.UNDETECTED:
+                    if detection_status is CallEventDetectionState.UNDETECTED:
 
                         detection_status = self.attempt_single_detection(next_skipped_mer_esr, skipped_esr_det_array)
 
-                        if detection_status is DetectionState.UNDETECTED:
+                        if detection_status is CallEventDetectionState.UNDETECTED:
 
                             skipped_esr_det_array = skipped_esr_det_array[1:]
 
-                        elif detection_status is DetectionState.DETECTED:
+                        elif detection_status is CallEventDetectionState.DETECTED:
 
-                            dialogue_identity = LiveCallDialogueType.FREE_ENTRIES_REMAINING
+                            dialogue_identity = DialogueType.FREE_ENTRIES_REMAINING
 
                             live_call_status = LiveCallState.ACTIVE_CLEAR
 
@@ -562,9 +542,9 @@ class CompetitionDialler:
 
                             pass
 
-                    elif detection_status is DetectionState.DETECTED:
+                    elif detection_status is CallEventDetectionState.DETECTED:
 
-                            dialogue_identity = LiveCallDialogueType.MAX_ENTRIES_REACHED
+                            dialogue_identity = DialogueType.MAX_ENTRIES_REACHED
 
                             live_call_status = LiveCallState.ACTIVE_CLEAR
 
@@ -573,7 +553,7 @@ class CompetitionDialler:
                         pass
 
 
-                if detection_status is DetectionState.UNDETECTED:
+                if detection_status is CallEventDetectionState.UNDETECTED:
 
                     intpol_offset_esr_count += 1
 
@@ -605,7 +585,7 @@ class CompetitionDialler:
 
         ratios_are_equal = False
 
-        esr_detection_status = DetectionState.UNDETERMINED
+        esr_detection_status = CallEventDetectionState.UNDETERMINED
 
         # Check if the detection candidate array is near all zeros meaning there
         # can never be an extracted reference sample in the live call audio
@@ -661,15 +641,15 @@ class CompetitionDialler:
 
         if below_detection_threshold:
 
-            esr_detection_status = DetectionState.UNDETERMINED
+            esr_detection_status = CallEventDetectionState.UNDETERMINED
 
         elif samples_mismatch_in_sign or no_common_indices:
 
-            esr_detection_status = DetectionState.UNDETECTED
+            esr_detection_status = CallEventDetectionState.UNDETECTED
 
         elif ratios_are_equal:
 
-            esr_detection_status = DetectionState.DETECTED
+            esr_detection_status = CallEventDetectionState.DETECTED
 
         else:
 
