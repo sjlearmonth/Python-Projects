@@ -9,6 +9,7 @@ import subprocess
 import shutil
 from pathlib import Path
 import os
+import mplcursors
 
 class WeightRecorderGUI:
 
@@ -51,6 +52,28 @@ class WeightRecorderGUI:
             "WM_DELETE_WINDOW",
             self.quit_application
         )
+
+    @staticmethod
+    def get_weight_change_text(current_weight, previous_weight):
+        """
+        Return a description of the weight change in pounds.
+        """
+
+        if previous_weight is None:
+            return "First recorded weight"
+
+        weight_change = round(
+            current_weight - previous_weight, 2
+        )
+
+        if weight_change > 0:
+            return f"Weight gain: {weight_change:.2f} lb"
+
+        elif weight_change < 0:
+            return f"Weight loss: {abs(weight_change):.2f} lb"
+
+        else:
+            return "No weight change"
 
     def backup_to_github(self):
 
@@ -602,6 +625,10 @@ class WeightRecorderGUI:
 
     def refresh_graph(self):
 
+        if getattr(self, "weight_cursor", None) is not None:
+            self.weight_cursor.remove()
+            self.weight_cursor = None
+
         if self.current_graph == "weight":
             self.graph_window.title("Weight History")
             self.graph_button.configure(text="Show BMI Chart")
@@ -754,7 +781,7 @@ class WeightRecorderGUI:
 
             bar_width = 0.35
 
-            self.axes.bar(
+            stephen_bars = self.axes.bar(
                 x - bar_width / 2,
                 stephen_weights,
                 width=bar_width,
@@ -762,13 +789,66 @@ class WeightRecorderGUI:
                 label="Stephen"
             )
 
-            self.axes.bar(
+            corrina_bars = self.axes.bar(
                 x + bar_width / 2,
                 corrina_weights,
                 width=bar_width,
                 color="pink",
                 label="Corrina"
             )
+
+            # Display a temporary annotation while hovering over a bar.
+            self.weight_cursor = mplcursors.cursor(
+                [stephen_bars, corrina_bars],
+                hover=mplcursors.HoverMode.Transient
+            )
+
+            @self.weight_cursor.connect("add")
+            def on_hover(sel):
+
+                index = int(sel.index)
+                week = start_week + index
+
+                if sel.artist is stephen_bars:
+                    name = "Stephen"
+                    history = stephen_history
+                    weights = stephen_weights
+                elif sel.artist is corrina_bars:
+                    name = "Corrina"
+                    history = corrina_history
+                    weights = corrina_weights
+                else:
+                    return
+
+                current_weight = weights[index]
+                previous_weight = None
+
+                if week > 0:
+                    record = history[week - 1][1]
+                    previous_weight = record.get("total_pounds")
+                    if previous_weight is None:
+                        previous_weight = record["stones"] * 14 + record["pounds"]
+
+                change_text = self.get_weight_change_text(
+                    current_weight, previous_weight
+                )
+
+                previous_text = (
+                    f"Previous: {previous_weight:.2f} lb\n"
+                    if previous_weight is not None else ""
+                )
+
+                sel.annotation.set_text(
+                    f"{name} — {history[week][0]}\n"
+                    f"Weight: {current_weight:.2f} lb\n"
+                    f"{previous_text}{change_text}"
+                )
+                sel.annotation.set_color("black")
+                sel.annotation.get_bbox_patch().set(
+                    facecolor="lightyellow",
+                    edgecolor="grey",
+                    alpha=0.95
+                )
 
             self.axes.set_xticks(
                 np.arange(start_week, start_week + VISIBLE_WEEKS)
