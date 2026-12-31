@@ -16,5 +16,11 @@
         "pounds": 4,
         "BMI": 45.33,
         "total_pounds": 255.9
+    },
+    "31-12-2026": {
+        "stones": 18,
+        "pounds": 2,
+        "BMI": 44.98,
+        "total_pounds": 253.9
     }
 }
