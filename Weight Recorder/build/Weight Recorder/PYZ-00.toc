@@ -315,6 +315,14 @@
   ('_compat_pickle',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_compat_pickle.py',
    'PYMODULE'),
+  ('_distutils_hack',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/_distutils_hack/__init__.py',
+   'PYMODULE'),
+  ('_distutils_hack.override',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/_distutils_hack/override.py',
+   'PYMODULE'),
   ('_opcode_metadata',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_opcode_metadata.py',
    'PYMODULE'),
@@ -344,8 +352,53 @@
   ('_pyrepl',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/__init__.py',
    'PYMODULE'),
+  ('_pyrepl._module_completer',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/_module_completer.py',
+   'PYMODULE'),
+  ('_pyrepl._threading_handler',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/_threading_handler.py',
+   'PYMODULE'),
+  ('_pyrepl.base_eventqueue',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/base_eventqueue.py',
+   'PYMODULE'),
+  ('_pyrepl.commands',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/commands.py',
+   'PYMODULE'),
+  ('_pyrepl.completing_reader',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/completing_reader.py',
+   'PYMODULE'),
+  ('_pyrepl.console',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/console.py',
+   'PYMODULE'),
+  ('_pyrepl.fancy_termios',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/fancy_termios.py',
+   'PYMODULE'),
+  ('_pyrepl.historical_reader',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/historical_reader.py',
+   'PYMODULE'),
+  ('_pyrepl.input',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/input.py',
+   'PYMODULE'),
+  ('_pyrepl.keymap',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/keymap.py',
+   'PYMODULE'),
+  ('_pyrepl.main',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/main.py',
+   'PYMODULE'),
   ('_pyrepl.pager',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/pager.py',
+   'PYMODULE'),
+  ('_pyrepl.reader',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/reader.py',
+   'PYMODULE'),
+  ('_pyrepl.readline',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/readline.py',
+   'PYMODULE'),
+  ('_pyrepl.simple_interact',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/simple_interact.py',
+   'PYMODULE'),
+  ('_pyrepl.terminfo',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/terminfo.py',
    'PYMODULE'),
   ('_pyrepl.trace',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/trace.py',
@@ -353,8 +406,23 @@
   ('_pyrepl.types',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/types.py',
    'PYMODULE'),
+  ('_pyrepl.unix_console',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/unix_console.py',
+   'PYMODULE'),
+  ('_pyrepl.unix_eventqueue',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/unix_eventqueue.py',
+   'PYMODULE'),
   ('_pyrepl.utils',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/utils.py',
+   'PYMODULE'),
+  ('_pyrepl.windows_console',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/windows_console.py',
+   'PYMODULE'),
+  ('_pyrepl.windows_eventqueue',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_pyrepl/windows_eventqueue.py',
+   'PYMODULE'),
+  ('_sitebuiltins',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_sitebuiltins.py',
    'PYMODULE'),
   ('_strptime',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_strptime.py',
@@ -541,6 +609,9 @@
    'PYMODULE'),
   ('concurrent.interpreters._queues',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/interpreters/_queues.py',
+   'PYMODULE'),
+  ('configparser',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/configparser.py',
    'PYMODULE'),
   ('contextlib',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py',
@@ -1330,6 +1401,18 @@
    '/Users/StephenLearmonth/Python Projects/Weight '
    'Recorder/.venv/lib/python3.14/site-packages/mpl_toolkits/mplot3d/proj3d.py',
    'PYMODULE'),
+  ('mplcursors',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/mplcursors/__init__.py',
+   'PYMODULE'),
+  ('mplcursors._mplcursors',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/mplcursors/_mplcursors.py',
+   'PYMODULE'),
+  ('mplcursors._pick_info',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/mplcursors/_pick_info.py',
+   'PYMODULE'),
   ('multiprocessing',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/__init__.py',
    'PYMODULE'),
@@ -1960,6 +2043,62 @@
    '/Users/StephenLearmonth/Python Projects/Weight '
    'Recorder/.venv/lib/python3.14/site-packages/packaging/__init__.py',
    'PYMODULE'),
+  ('packaging._elffile',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/_elffile.py',
+   'PYMODULE'),
+  ('packaging._manylinux',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/_manylinux.py',
+   'PYMODULE'),
+  ('packaging._musllinux',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/_musllinux.py',
+   'PYMODULE'),
+  ('packaging._parser',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/_parser.py',
+   'PYMODULE'),
+  ('packaging._ranges',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/_ranges.py',
+   'PYMODULE'),
+  ('packaging._tokenizer',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/_tokenizer.py',
+   'PYMODULE'),
+  ('packaging.licenses',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/licenses/__init__.py',
+   'PYMODULE'),
+  ('packaging.licenses._spdx',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/licenses/_spdx.py',
+   'PYMODULE'),
+  ('packaging.markers',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/markers.py',
+   'PYMODULE'),
+  ('packaging.ranges',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/ranges.py',
+   'PYMODULE'),
+  ('packaging.requirements',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/requirements.py',
+   'PYMODULE'),
+  ('packaging.specifiers',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/specifiers.py',
+   'PYMODULE'),
+  ('packaging.tags',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/tags.py',
+   'PYMODULE'),
+  ('packaging.utils',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/packaging/utils.py',
+   'PYMODULE'),
   ('packaging.version',
    '/Users/StephenLearmonth/Python Projects/Weight '
    'Recorder/.venv/lib/python3.14/site-packages/packaging/version.py',
@@ -2072,6 +2211,591 @@
   ('selectors',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/selectors.py',
    'PYMODULE'),
+  ('setuptools',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/__init__.py',
+   'PYMODULE'),
+  ('setuptools._core_metadata',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_core_metadata.py',
+   'PYMODULE'),
+  ('setuptools._discovery',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_discovery.py',
+   'PYMODULE'),
+  ('setuptools._distutils',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/__init__.py',
+   'PYMODULE'),
+  ('setuptools._distutils._dataclass',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/_dataclass.py',
+   'PYMODULE'),
+  ('setuptools._distutils._log',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/_log.py',
+   'PYMODULE'),
+  ('setuptools._distutils._modified',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/_modified.py',
+   'PYMODULE'),
+  ('setuptools._distutils._msvccompiler',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/_msvccompiler.py',
+   'PYMODULE'),
+  ('setuptools._distutils.archive_util',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/archive_util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.ccompiler',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/ccompiler.py',
+   'PYMODULE'),
+  ('setuptools._distutils.cmd',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/cmd.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/command/__init__.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command.bdist',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/command/bdist.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command.build',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/command/build.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command.build_ext',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/command/build_ext.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command.sdist',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/command/sdist.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compat',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compat/__init__.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compat.numpy',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compat/numpy.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compat.py310',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compat/py310.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers', '-', 'PYMODULE'),
+  ('setuptools._distutils.compilers.C', '-', 'PYMODULE'),
+  ('setuptools._distutils.compilers.C.base',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/C/base.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.cygwin',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/C/cygwin.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.errors',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/C/errors.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.msvc',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/C/msvc.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.unix',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/C/unix.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.zos',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/C/zos.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers._modified',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/_modified.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers._util',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/_util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.errors',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/errors.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.logging',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/logging.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.platform', '-', 'PYMODULE'),
+  ('setuptools._distutils.compilers.platform.detect',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/platform/detect.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.platform.macos',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/compilers/platform/macos.py',
+   'PYMODULE'),
+  ('setuptools._distutils.core',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/core.py',
+   'PYMODULE'),
+  ('setuptools._distutils.debug',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/debug.py',
+   'PYMODULE'),
+  ('setuptools._distutils.dir_util',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/dir_util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.dist',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/dist.py',
+   'PYMODULE'),
+  ('setuptools._distutils.errors',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/errors.py',
+   'PYMODULE'),
+  ('setuptools._distutils.extension',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/extension.py',
+   'PYMODULE'),
+  ('setuptools._distutils.fancy_getopt',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/fancy_getopt.py',
+   'PYMODULE'),
+  ('setuptools._distutils.file_util',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/file_util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.filelist',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/filelist.py',
+   'PYMODULE'),
+  ('setuptools._distutils.log',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/log.py',
+   'PYMODULE'),
+  ('setuptools._distutils.spawn',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/spawn.py',
+   'PYMODULE'),
+  ('setuptools._distutils.sysconfig',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/sysconfig.py',
+   'PYMODULE'),
+  ('setuptools._distutils.text_file',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/text_file.py',
+   'PYMODULE'),
+  ('setuptools._distutils.util',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.version',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/version.py',
+   'PYMODULE'),
+  ('setuptools._distutils.versionpredicate',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_distutils/versionpredicate.py',
+   'PYMODULE'),
+  ('setuptools._entry_points',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_entry_points.py',
+   'PYMODULE'),
+  ('setuptools._imp',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_imp.py',
+   'PYMODULE'),
+  ('setuptools._importlib',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_importlib.py',
+   'PYMODULE'),
+  ('setuptools._itertools',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_itertools.py',
+   'PYMODULE'),
+  ('setuptools._normalization',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_normalization.py',
+   'PYMODULE'),
+  ('setuptools._path',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_path.py',
+   'PYMODULE'),
+  ('setuptools._reqs',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_reqs.py',
+   'PYMODULE'),
+  ('setuptools._shutil',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_shutil.py',
+   'PYMODULE'),
+  ('setuptools._static',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_static.py',
+   'PYMODULE'),
+  ('setuptools._vendor', '-', 'PYMODULE'),
+  ('setuptools._vendor.backports',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/backports/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.backports.tarfile',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/backports/tarfile/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.backports.tarfile.compat',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/backports/tarfile/compat/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.backports.tarfile.compat.py38',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/backports/tarfile/compat/py38.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._adapters',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/_adapters.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._collections',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/_collections.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._compat',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/_compat.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._functools',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/_functools.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._itertools',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/_itertools.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._meta',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/_meta.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._text',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/_text.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._typing',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/_typing.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata.compat',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/compat/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata.compat.py311',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/compat/py311.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata.compat.py39',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata/compat/py39.py',
+   'PYMODULE'),
+  ('setuptools._vendor.jaraco', '-', 'PYMODULE'),
+  ('setuptools._vendor.jaraco.context',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/jaraco/context/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.jaraco.functools',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/jaraco/functools/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.jaraco.text',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/jaraco/text/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.more_itertools',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/more_itertools/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.more_itertools.more',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/more_itertools/more.py',
+   'PYMODULE'),
+  ('setuptools._vendor.more_itertools.recipes',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/more_itertools/recipes.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._elffile',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/_elffile.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._manylinux',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/_manylinux.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._musllinux',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/_musllinux.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._parser',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/_parser.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._ranges',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/_ranges.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._tokenizer',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/_tokenizer.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.markers',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/markers.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.ranges',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/ranges.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.requirements',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/requirements.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.specifiers',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/specifiers.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.tags',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/tags.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.utils',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/utils.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.version',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/packaging/version.py',
+   'PYMODULE'),
+  ('setuptools._vendor.tomli',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/tomli/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.tomli._parser',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/tomli/_parser.py',
+   'PYMODULE'),
+  ('setuptools._vendor.tomli._re',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/tomli/_re.py',
+   'PYMODULE'),
+  ('setuptools._vendor.tomli._types',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/tomli/_types.py',
+   'PYMODULE'),
+  ('setuptools._vendor.wheel',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/wheel/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.wheel.macosx_libfile',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/wheel/macosx_libfile.py',
+   'PYMODULE'),
+  ('setuptools._vendor.wheel.wheelfile',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/wheel/wheelfile.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/zipp/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp._functools',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/zipp/_functools.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.compat',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/zipp/compat/__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.compat.overlay',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/zipp/compat/overlay.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.compat.py310',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/zipp/compat/py310.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.compat.py313',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/zipp/compat/py313.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.glob',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/zipp/glob.py',
+   'PYMODULE'),
+  ('setuptools.archive_util',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/archive_util.py',
+   'PYMODULE'),
+  ('setuptools.command',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/command/__init__.py',
+   'PYMODULE'),
+  ('setuptools.command._requirestxt',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/command/_requirestxt.py',
+   'PYMODULE'),
+  ('setuptools.command.bdist_egg',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/command/bdist_egg.py',
+   'PYMODULE'),
+  ('setuptools.command.bdist_wheel',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/command/bdist_wheel.py',
+   'PYMODULE'),
+  ('setuptools.command.build',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/command/build.py',
+   'PYMODULE'),
+  ('setuptools.command.egg_info',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/command/egg_info.py',
+   'PYMODULE'),
+  ('setuptools.command.sdist',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/command/sdist.py',
+   'PYMODULE'),
+  ('setuptools.command.setopt',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/command/setopt.py',
+   'PYMODULE'),
+  ('setuptools.compat',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/compat/__init__.py',
+   'PYMODULE'),
+  ('setuptools.compat.py310',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/compat/py310.py',
+   'PYMODULE'),
+  ('setuptools.compat.py311',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/compat/py311.py',
+   'PYMODULE'),
+  ('setuptools.compat.py39',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/compat/py39.py',
+   'PYMODULE'),
+  ('setuptools.config',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/__init__.py',
+   'PYMODULE'),
+  ('setuptools.config._apply_pyprojecttoml',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/_apply_pyprojecttoml.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/_validate_pyproject/__init__.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.error_reporting',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/_validate_pyproject/error_reporting.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.extra_validations',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/_validate_pyproject/extra_validations.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.fastjsonschema_exceptions',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/_validate_pyproject/fastjsonschema_exceptions.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.fastjsonschema_validations',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/_validate_pyproject/fastjsonschema_validations.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.formats',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/_validate_pyproject/formats.py',
+   'PYMODULE'),
+  ('setuptools.config.expand',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/expand.py',
+   'PYMODULE'),
+  ('setuptools.config.pyprojecttoml',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/pyprojecttoml.py',
+   'PYMODULE'),
+  ('setuptools.config.setupcfg',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/config/setupcfg.py',
+   'PYMODULE'),
+  ('setuptools.depends',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/depends.py',
+   'PYMODULE'),
+  ('setuptools.discovery',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/discovery.py',
+   'PYMODULE'),
+  ('setuptools.dist',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/dist.py',
+   'PYMODULE'),
+  ('setuptools.errors',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/errors.py',
+   'PYMODULE'),
+  ('setuptools.extension',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/extension.py',
+   'PYMODULE'),
+  ('setuptools.glob',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/glob.py',
+   'PYMODULE'),
+  ('setuptools.installer',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/installer.py',
+   'PYMODULE'),
+  ('setuptools.logging',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/logging.py',
+   'PYMODULE'),
+  ('setuptools.monkey',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/monkey.py',
+   'PYMODULE'),
+  ('setuptools.msvc',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/msvc.py',
+   'PYMODULE'),
+  ('setuptools.unicode_utils',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/unicode_utils.py',
+   'PYMODULE'),
+  ('setuptools.version',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/version.py',
+   'PYMODULE'),
+  ('setuptools.warnings',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/warnings.py',
+   'PYMODULE'),
+  ('setuptools.wheel',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/wheel.py',
+   'PYMODULE'),
+  ('setuptools.windows_support',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/windows_support.py',
+   'PYMODULE'),
   ('shlex',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shlex.py',
    'PYMODULE'),
@@ -2080,6 +2804,9 @@
    'PYMODULE'),
   ('signal',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/signal.py',
+   'PYMODULE'),
+  ('site',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site.py',
    'PYMODULE'),
   ('socket',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py',
@@ -2152,6 +2879,18 @@
    'PYMODULE'),
   ('tokenize',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tokenize.py',
+   'PYMODULE'),
+  ('tomllib',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tomllib/__init__.py',
+   'PYMODULE'),
+  ('tomllib._parser',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tomllib/_parser.py',
+   'PYMODULE'),
+  ('tomllib._re',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tomllib/_re.py',
+   'PYMODULE'),
+  ('tomllib._types',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tomllib/_types.py',
    'PYMODULE'),
   ('tracemalloc',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tracemalloc.py',

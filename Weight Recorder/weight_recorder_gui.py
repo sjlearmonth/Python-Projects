@@ -810,11 +810,9 @@ class WeightRecorderGUI:
                 week = start_week + index
 
                 if sel.artist is stephen_bars:
-                    name = "Stephen"
                     history = stephen_history
                     weights = stephen_weights
                 elif sel.artist is corrina_bars:
-                    name = "Corrina"
                     history = corrina_history
                     weights = corrina_weights
                 else:
@@ -833,16 +831,8 @@ class WeightRecorderGUI:
                     current_weight, previous_weight
                 )
 
-                previous_text = (
-                    f"Previous: {previous_weight:.2f} lb\n"
-                    if previous_weight is not None else ""
-                )
+                sel.annotation.set_text(change_text)
 
-                sel.annotation.set_text(
-                    f"{name} — {history[week][0]}\n"
-                    f"Weight: {current_weight:.2f} lb\n"
-                    f"{previous_text}{change_text}"
-                )
                 sel.annotation.set_color("black")
                 sel.annotation.get_bbox_patch().set(
                     facecolor="lightyellow",

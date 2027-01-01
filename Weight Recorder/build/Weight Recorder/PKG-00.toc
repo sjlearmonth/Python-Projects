@@ -56,6 +56,10 @@
    '/Users/StephenLearmonth/Python Projects/Weight '
    'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_mplconfig.py',
    'PYSOURCE'),
+  ('pyi_rth_setuptools',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_setuptools.py',
+   'PYSOURCE'),
   ('pyi_rth__tkinter',
    '/Users/StephenLearmonth/Python Projects/Weight '
    'Recorder/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth__tkinter.py',

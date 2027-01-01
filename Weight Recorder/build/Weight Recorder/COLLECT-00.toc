@@ -1862,6 +1862,9 @@
   ('python3.14/lib-dynload/select.cpython-314-darwin.so',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/select.cpython-314-darwin.so',
    'EXTENSION'),
+  ('python3.14/lib-dynload/syslog.cpython-314-darwin.so',
+   '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/syslog.cpython-314-darwin.so',
+   'EXTENSION'),
   ('python3.14/lib-dynload/termios.cpython-314-darwin.so',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/termios.cpython-314-darwin.so',
    'EXTENSION'),
@@ -1871,6 +1874,39 @@
   ('python3.14/lib-dynload/zlib.cpython-314-darwin.so',
    '/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/zlib.cpython-314-darwin.so',
    'EXTENSION'),
+  ('setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER',
+   'DATA'),
+  ('setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA',
+   'DATA'),
+  ('setuptools/_vendor/importlib_metadata-8.7.1.dist-info/RECORD',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/RECORD',
+   'DATA'),
+  ('setuptools/_vendor/importlib_metadata-8.7.1.dist-info/REQUESTED',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/REQUESTED',
+   'DATA'),
+  ('setuptools/_vendor/importlib_metadata-8.7.1.dist-info/WHEEL',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/WHEEL',
+   'DATA'),
+  ('setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE',
+   'DATA'),
+  ('setuptools/_vendor/importlib_metadata-8.7.1.dist-info/top_level.txt',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/top_level.txt',
+   'DATA'),
+  ('setuptools/_vendor/jaraco/text/Lorem ipsum.txt',
+   '/Users/StephenLearmonth/Python Projects/Weight '
+   'Recorder/.venv/lib/python3.14/site-packages/setuptools/_vendor/jaraco/text/Lorem '
+   'ipsum.txt',
+   'DATA'),
   ('tcl9/9.0/http-2.10.2.tm',
    '/Library/Frameworks/Python.framework/Versions/3.14/Frameworks/Tcl.framework/Versions/9.0/Resources/tcl9/9.0/http-2.10.2.tm',
    'DATA'),

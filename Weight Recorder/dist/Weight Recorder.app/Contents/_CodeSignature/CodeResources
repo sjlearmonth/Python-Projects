@@ -794,7 +794,7 @@
 		</data>
 		<key>Resources/base_library.zip</key>
 		<data>
-		PPjQtebDtFGfKdiS/4oPg/E92EI=
+		84COkNA/FdmS7KV7tsmtaOog2Fo=
 		</data>
 		<key>Resources/icon-windowed.icns</key>
 		<data>
@@ -1703,6 +1703,38 @@
 		<key>Resources/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md</key>
 		<data>
 		yrTiaNIC2eaFhNXbcnSiR1lDtTI=
+		</data>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER</key>
+		<data>
+		rV3TPfqBqRUXGC9FOHnMBWqfEjA=
+		</data>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA</key>
+		<data>
+		HflQlohwzrimwMDwAiNnJ8R5DJA=
+		</data>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/RECORD</key>
+		<data>
+		9Ra2PfdbOFK7xysPj9YpJIyjE9c=
+		</data>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/REQUESTED</key>
+		<data>
+		2jmj7l5rSw0yVb/vlWAYkK/YBwk=
+		</data>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/WHEEL</key>
+		<data>
+		5yJNqX7e37nQI5z3yt526+OZd0M=
+		</data>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE</key>
+		<data>
+		B9IxkQjSshu9R4ot7app4fZv9JQ=
+		</data>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/top_level.txt</key>
+		<data>
+		TmH5Jk3nR4O1kkJJvP4bBvF4ua0=
+		</data>
+		<key>Resources/setuptools/_vendor/jaraco/text/Lorem ipsum.txt</key>
+		<data>
+		eDY2ciZNnNP3LVwdNmXhZXsaUHE=
 		</data>
 		<key>Resources/tcl9/9.0/http-2.10.2.tm</key>
 		<data>
@@ -2723,6 +2755,15 @@
 			<key>requirement</key>
 			<string>cdhash H"9a8efc6794813557cf92ddef842e7a7ae997ce2e"</string>
 		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/syslog.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			IcSHK1EKPWW3Mu9d8q1K+C2yaFk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"21c4872b510a3d65b732ef5df2ad4af82db26859"</string>
+		</dict>
 		<key>Frameworks/python3__dot__14/lib-dynload/termios.cpython-314-darwin.so</key>
 		<dict>
 			<key>cdhash</key>
@@ -2749,6 +2790,11 @@
 			</data>
 			<key>requirement</key>
 			<string>cdhash H"cb111ddbf8cc235d506ea652bacdad9d86f31409"</string>
+		</dict>
+		<key>Frameworks/setuptools</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Resources/setuptools</string>
 		</dict>
 		<key>Frameworks/tcl9</key>
 		<dict>
@@ -4163,7 +4209,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			s5WWMRnJgaS3ltvqGch6d2C9gNqvKLQxcPzWcJQXqik=
+			Ph6YB5vdtoD0IkQhgSgeWRFO7AaXb4k/EtLotLb6uSg=
 			</data>
 		</dict>
 		<key>Resources/contourpy</key>
@@ -5889,6 +5935,62 @@
 		<dict>
 			<key>symlink</key>
 			<string>../Frameworks/python3.14</string>
+		</dict>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5hhM4Q4mYTT9z6QB6PGpUAW81PGNFrYrdXMj4oM/6ak=
+			</data>
+		</dict>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			o+OLnuQyYonUhkcE8w4pnudp4jCc6fSnXw3hpQrQo1Y=
+			</data>
+		</dict>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/RECORD</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Uqa47g3hXPf9mWJfQ7l80uOUKshvFgVOqQ3kjmbyk1U=
+			</data>
+		</dict>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/REQUESTED</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+			</data>
+		</dict>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/WHEEL</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/zCd3N1l69ArxyTb8rzEoP9TpbYXkqRFSNOD5OuxnTs=
+			</data>
+		</dict>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RYUC4S2Xu/ZEOGBqIARKqF6wX7CoqAe7NdvsJT/R/AQ=
+			</data>
+		</dict>
+		<key>Resources/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/top_level.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CO3fD9yylANiXkrMo4qHLV/mqXL2sC5JFKgt1yWAT+A=
+			</data>
+		</dict>
+		<key>Resources/setuptools/_vendor/jaraco/text/Lorem ipsum.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			N/7c/79zxOufBY9HZ3yzMgOkNv+TkOTTio4BydrSjgs=
+			</data>
 		</dict>
 		<key>Resources/tcl9/9.0/http-2.10.2.tm</key>
 		<dict>
