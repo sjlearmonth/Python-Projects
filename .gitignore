@@ -1,1 +1,15 @@
-.DS_Store
+# Python virtual environments
+.venv/
+.venv312/
+venv/
+
+# Python bytecode and cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# macOS generated files
+
