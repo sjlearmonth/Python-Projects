@@ -26,7 +26,19 @@ fi
 # Update GitHub repo for Shelly EM Monitor
 if [[ "${PWD:t}" == "Shelly EM Monitor" ]]; then
 
-    echo "Got here"
+    git ls-files -z -d | xargs -0 git rm
+    
+    git commit -m "Delete files from git status"
+    git add .
+    git commit -m "Update changes"
+    git push
+
+fi
+
+
+# Update GitHub repo for DLS
+if [[ "${PWD:t}" == "DLS" ]]; then
+
     git ls-files -z -d | xargs -0 git rm
     
     git commit -m "Delete files from git status"
